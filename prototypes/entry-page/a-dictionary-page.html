@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Dictionary page</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; }
+  nav.toc { position: sticky; top: 16px; align-self: start; font-size: 13px; }
+  nav.toc ol { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+  nav.toc a { color: var(--muted); text-decoration: none; }
+  article { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+  .head h1 { font-size: 44px; font-family: ui-serif, Georgia, serif; font-weight: 600; }
+  .meta { color: var(--muted); font-style: italic; margin: 4px 0 12px; }
+  .def { font-size: 19px; margin: 16px 0; }
+  section { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+  section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
+  .visual { min-height: 300px; margin: 20px 0 6px; gap: 12px; }
+  .vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .vs .ph { min-height: 110px; }
+  .brief { font-size: 17px; border-left: 3px solid var(--accent); padding: 8px 14px; background: var(--fill); border-radius: 0 8px 8px 0; display: flex; gap: 12px; align-items: flex-start; }
+  .brief p { margin: 0; flex: 1; }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .timeline li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+  .timeline b { font-variant-numeric: tabular-nums; }
+  .anecdote { font-family: ui-serif, Georgia, serif; font-size: 16px; }
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; gap: 16px; }
+    nav.toc { position: static; }
+    article { padding: 20px; }
+    .head h1 { font-size: 34px; }
+    .vs { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <strong>Entry page mockups</strong>
+  <a href="index.html">Overview</a>
+  <a href="a-dictionary-page.html" aria-current="page">A · Dictionary page</a>
+  <a href="b-demo-first.html">B · Demo first</a>
+  <a href="c-modal-card.html">C · Modal card</a>
+  <label><input type="checkbox" id="toggle-fields" checked> Show field names</label>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#what">What it is</a></li>
+      <li><a href="#visual">Annotated visual</a></li>
+      <li><a href="#confused">Easily confused with</a></li>
+      <li><a href="#brief">Say it in a brief</a></li>
+      <li><a href="#a11y">Keyboard &amp; accessibility</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#anecdote">Anecdote</a></li>
+      <li><a href="#refs">References &amp; naming</a></li>
+      <li><a href="#related">Related terms</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <header class="head">
+      <div class="f" data-field="name"><h1>Omnibar</h1></div>
+      <div class="f meta" data-field="category · platforms">UI pattern · Input &amp; search · Web, desktop, mobile</div>
+      <div class="f" data-field="aliases">
+        <div class="chips">
+          <span class="chip">omnibox</span><span class="chip">address bar</span><span class="chip">Smart Search Field</span>
+          <span class="chip">universal search</span><span class="chip">command bar</span><span class="chip">Cmd+K bar</span><span class="chip">power bar</span>
+        </div>
+      </div>
+      <p class="f def" data-field="one-liner">One text box that takes a web address, a search, or a command, and works out which one you meant.</p>
+    </header>
+
+    <div id="visual" class="f" data-field="annotated visual">
+      <div class="ph visual">
+        <div class="omni">
+          <div class="input">set▍</div>
+          <ul>
+            <li class="sel">🌐 settings.example.com <span class="kind">address</span></li>
+            <li>🔍 Search for “set” <span class="kind">search</span></li>
+            <li>› Set theme: dark <span class="kind">command</span></li>
+          </ul>
+        </div>
+        <span class="callout">① input &nbsp; ② suggestion list mixing kinds &nbsp; ③ kind label</span>
+      </div>
+      <p class="f muted" data-field="visual caption">Typing “set” offers a page, a search and a command in one list.</p>
+    </div>
+
+    <section id="what">
+      <h2>What it is</h2>
+      <div class="f" data-field="explanation">
+        <p>An omnibar is a single input that accepts several kinds of entry. In browsers it's the combined address and search bar. In apps it's a search field that can also jump to pages and settings and run commands.</p>
+        <p>As you type, it guesses what you mean and shows a mixed list of suggestions. Enter takes the top one.</p>
+      </div>
+      <div class="f" data-field="when to use"><p><b>Use it when</b> people know what they want but not where it lives: many pages, many settings, many commands.</p></div>
+    </section>
+
+    <section id="confused">
+      <h2>Easily confused with</h2>
+      <div class="f" data-field="confused terms (+ mini visuals)">
+        <div class="vs">
+          <div><div class="ph">search box</div><p><b>Search box:</b> one kind of entry, one kind of result.</p></div>
+          <div><div class="ph">command palette</div><p><b>Command palette:</b> opened with a shortcut, mostly actions.</p></div>
+          <div><div class="ph">address bar</div><p><b>Address bar (old):</b> web addresses only, with a separate search box beside it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief">
+      <h2>Say it in a brief</h2>
+      <div class="f brief" data-field="brief sentence">
+        <p>“Make the top search field an omnibar: it searches content, jumps to settings pages, and runs commands typed after <code>&gt;</code>, with suggestions grouped by kind.”</p>
+        <button class="btn">Copy</button>
+      </div>
+    </section>
+
+    <section id="a11y">
+      <h2>Keyboard &amp; accessibility</h2>
+      <div class="f" data-field="keyboard">
+        <table>
+          <tr><th>Key</th><th>Does</th></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through suggestions</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Accept the highlighted suggestion</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close the list, then clear the input</td></tr>
+          <tr><td><kbd>Tab</kbd></td><td>Some browsers: search inside the suggested site</td></tr>
+        </table>
+      </div>
+      <p class="f" data-field="accessibility notes" style="margin-top:12px">Follows the WAI-ARIA combobox pattern: the input has <code>role="combobox"</code>, the list is a <code>listbox</code>, and <code>aria-activedescendant</code> tracks the highlighted row.</p>
+    </section>
+
+    <section id="history">
+      <h2>History</h2>
+      <ol class="f timeline" data-field="timeline">
+        <li><b>1998</b><span>Netscape “Internet Keywords”: search words typed into the address field</span></li>
+        <li><b>2008</b><span>Chrome launches with the “omnibox”</span></li>
+        <li><b>2011</b><span>Sublime Text's Command Palette brings it to code editors</span></li>
+        <li><b>2014</b><span>Slack's Quick Switcher puts it on <kbd>Cmd</kbd>+<kbd>K</kbd></span></li>
+        <li><b>2017</b><span>Firefox hides its separate search box; every major browser has one box</span></li>
+        <li><b>2022</b><span>Maggie Appleton's essay names the “Command K bar”</span></li>
+      </ol>
+    </section>
+
+    <section id="anecdote">
+      <h2>Anecdote</h2>
+      <div class="f anecdote" data-field="anecdote (long)">
+        <p>When Google launched Chrome in September 2008, it explained the browser with a 38-page comic by Scott McCloud, and one of its stars was the “omnibox”. Inside the team it had started out as the “Psychic omnibox”. Within days, a Microsoft Internet Explorer developer answered with a joke blog post called “OmniBox™”, claiming IE had searched from its address bar since at least IE6. Everyone said they'd had the idea first, but Chrome's name is the one that stuck.</p>
+      </div>
+    </section>
+
+    <section id="refs">
+      <h2>References &amp; naming</h2>
+      <table class="f" data-field="references (name used · source)">
+        <tr><th>Calls it</th><th>Source</th></tr>
+        <tr><td>omnibox</td><td><a href="#">Chromium design doc</a></td></tr>
+        <tr><td>Smart Search Field</td><td><a href="#">Apple HIG, search fields</a></td></tr>
+        <tr><td>search (bar / view)</td><td><a href="#">Material Design 3, search</a></td></tr>
+        <tr><td>Command Palette, Quick Open</td><td><a href="#">VS Code user interface</a></td></tr>
+        <tr><td>combobox</td><td><a href="#">WAI-ARIA APG, combobox</a></td></tr>
+      </table>
+    </section>
+
+    <section id="related">
+      <h2>Related terms</h2>
+      <div class="f chips" data-field="related entries">
+        <a class="chip" href="#">Command palette</a><a class="chip" href="#">Combobox</a><a class="chip" href="#">Search field</a><a class="chip" href="#">Autocomplete</a>
+      </div>
+    </section>
+  </article>
+</div>
+<script src="mock.js"></script>
+</body>
+</html>

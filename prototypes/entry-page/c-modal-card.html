@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Modal card</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+  /* Behind the modal: the browse grid, so the modal's context is visible */
+  .browse { max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
+  .browse .top { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .browse .search { flex: 1; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 8px 12px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+  .card .ph { height: 110px; margin-bottom: 8px; }
+  .card b { display: block; }
+  .card span { font-size: 13px; color: var(--muted); }
+
+  /* Scrim + modal */
+  .scrim { position: fixed; inset: 41px 0 0 0; background: rgb(0 0 0 / .45); display: grid; place-items: start center; padding: 24px 16px; overflow-y: auto; }
+  .modal { margin: auto 0; }
+  .modal { background: var(--paper); border-radius: 14px; width: min(760px, 100%); max-height: calc(100vh - 90px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgb(0 0 0 / .3); }
+  .m-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .m-head .nav { display: flex; gap: 6px; }
+  .m-body { overflow-y: auto; padding: 0 0 20px; }
+  .hero { min-height: 240px; border-radius: 0; border-left: 0; border-right: 0; border-top: 0; }
+  .inner { padding: 18px 22px 0; display: grid; gap: 16px; }
+  .title-row { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .title-row h2 { font-size: 28px; }
+  .one { font-size: 17px; margin: 0; }
+  .brief { display: flex; gap: 10px; align-items: flex-start; background: var(--fill); border-radius: var(--radius); padding: 10px 12px; }
+  .brief div { flex: 1; }
+  details { border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); }
+  details[open] summary::after { content: "–"; }
+  details > *:not(summary) { margin-top: 10px; }
+  .vs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .vs .ph { min-height: 80px; }
+  .anecdote { border-left: 3px solid var(--accent); padding-left: 12px; font-family: ui-serif, Georgia, serif; }
+  @media (max-width: 640px) {
+    .scrim { padding: 0; place-items: end stretch; }
+    .modal { border-radius: 14px 14px 0 0; max-height: calc(100vh - 60px); }
+    .vs { grid-template-columns: 1fr; }
+    .inner { padding: 16px 16px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <strong>Entry page mockups</strong>
+  <a href="index.html">Overview</a>
+  <a href="a-dictionary-page.html">A · Dictionary page</a>
+  <a href="b-demo-first.html">B · Demo first</a>
+  <a href="c-modal-card.html" aria-current="page">C · Modal card</a>
+  <label><input type="checkbox" id="toggle-fields" checked> Show field names</label>
+</div>
+
+<div class="browse" aria-hidden="true">
+  <div class="top"><div class="search">Describe what it looks like…</div><span class="chip">All</span><span class="chip">Overlays</span><span class="chip">Input &amp; search</span></div>
+  <div class="grid">
+    <div class="card"><div class="ph">thumb</div><b>Omnibar</b><span>One box for addresses, searches, commands</span></div>
+    <div class="card"><div class="ph">thumb</div><b>Scrim</b><span>The dim layer behind a popup</span></div>
+    <div class="card"><div class="ph">thumb</div><b>Command palette</b><span>Shortcut-opened list of actions</span></div>
+    <div class="card"><div class="ph">thumb</div><b>Toast</b><span>Brief message that fades out</span></div>
+    <div class="card"><div class="ph">thumb</div><b>Combobox</b><span>Input with a suggestion list</span></div>
+    <div class="card"><div class="ph">thumb</div><b>Bottom sheet</b><span>Panel that slides up from the bottom</span></div>
+  </div>
+</div>
+
+<div class="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t">
+    <div class="m-head">
+      <span class="muted">Input &amp; search · 1 of 2</span>
+      <div class="nav"><button class="btn">← Prev</button><button class="btn">Next →</button><button class="btn">Open as page ↗</button><button class="btn" aria-label="Close">✕</button></div>
+    </div>
+    <div class="m-body">
+      <div class="ph hero f" data-field="annotated visual">
+        <div class="omni">
+          <div class="input">set▍</div>
+          <ul>
+            <li class="sel">🌐 settings.example.com <span class="kind">① address</span></li>
+            <li>🔍 Search for “set” <span class="kind">② search</span></li>
+            <li>› Set theme: dark <span class="kind">③ command</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="inner">
+        <div class="title-row">
+          <div>
+            <div class="f" data-field="name"><h2 id="t">Omnibar</h2></div>
+            <div class="f" data-field="aliases"><span class="muted">also: omnibox, Smart Search Field, universal search, Cmd+K bar, power bar</span></div>
+          </div>
+          <button class="btn">Copy link</button>
+        </div>
+        <p class="f one" data-field="one-liner">One text box that takes a web address, a search, or a command, and works out which one you meant.</p>
+        <div class="f brief" data-field="brief sentence">
+          <div>“Make the top search field an omnibar: it searches content, jumps to settings pages, and runs commands typed after <code>&gt;</code>, with suggestions grouped by kind.”</div>
+          <button class="btn">Copy</button>
+        </div>
+        <div class="f anecdote" data-field="anecdote (short)">Chrome's 2008 launch comic introduced the “omnibox”, a name that started inside the team as the “Psychic omnibox”.</div>
+
+        <details open>
+          <summary>What it is</summary>
+          <div class="f" data-field="explanation"><p>A single input that accepts several kinds of entry. In browsers it's the combined address and search bar; in apps, a search field that also jumps to pages and runs commands.</p></div>
+        </details>
+        <details>
+          <summary>Not to be confused with</summary>
+          <div class="f vs" data-field="confused terms (+ mini visuals)">
+            <div><div class="ph">search box</div><p>One kind of entry, one kind of result.</p></div>
+            <div><div class="ph">command palette</div><p>Opened with a shortcut, mostly actions.</p></div>
+            <div><div class="ph">address bar</div><p>Addresses only, search box beside it.</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>Keyboard &amp; accessibility</summary>
+          <div class="f" data-field="keyboard"><p><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> accept · <kbd>Esc</kbd> close · <kbd>Tab</kbd> search in site</p></div>
+          <p class="f" data-field="accessibility notes">WAI-ARIA combobox pattern with a listbox and <code>aria-activedescendant</code>.</p>
+        </details>
+        <details>
+          <summary>History &amp; story</summary>
+          <p class="f" data-field="timeline">1998 Netscape keywords · 2008 Chrome omnibox · 2011 Sublime palette · 2014 Slack Cmd+K · 2022 “Command K bars”</p>
+          <div class="f" data-field="anecdote (long)"><p>When Google launched Chrome in September 2008, it explained the browser with a 38-page comic by Scott McCloud…</p></div>
+        </details>
+        <details>
+          <summary>References &amp; naming</summary>
+          <ul class="f" data-field="references (name used · source)">
+            <li><b>omnibox</b>: <a href="#">Chromium design doc</a></li>
+            <li><b>Smart Search Field</b>: <a href="#">Apple HIG</a></li>
+            <li><b>Command Palette</b>: <a href="#">VS Code</a></li>
+            <li><b>combobox</b>: <a href="#">WAI-ARIA APG</a></li>
+          </ul>
+        </details>
+        <div class="f" data-field="related entries">
+          <div class="chips"><a class="chip" href="#">Command palette</a><a class="chip" href="#">Combobox</a><a class="chip" href="#">Autocomplete</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="mock.js"></script>
+</body>
+</html>

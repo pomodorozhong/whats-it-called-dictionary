@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entry page mockups</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 28px; }
+  h1 { font-size: 28px; }
+  h2 { font-size: 18px; margin-bottom: 10px; }
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .v { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 8px; text-decoration: none; color: var(--ink); }
+  .v .ph { height: 120px; }
+  .v p { margin: 0; font-size: 14px; }
+  .scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  td.c, th.c { text-align: center; white-space: nowrap; }
+  .req { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <strong>Entry page mockups</strong>
+  <a href="index.html" aria-current="page">Overview</a>
+  <a href="a-dictionary-page.html">A · Dictionary page</a>
+  <a href="b-demo-first.html">B · Demo first</a>
+  <a href="c-modal-card.html">C · Modal card</a>
+</div>
+<main>
+  <div>
+    <h1>Entry page mockups</h1>
+    <p class="muted">Low-fidelity layouts for one dictionary entry, filled with the Omnibar entry (#2). They're about layout and which fields an entry has, not visual style. Each block is tagged with the field it comes from; the toggle in the top bar hides the tags.</p>
+  </div>
+
+  <section>
+    <h2>Three versions</h2>
+    <div class="versions">
+      <a class="v" href="a-dictionary-page.html">
+        <div class="ph">headword<br>────<br>visual<br>────<br>sections ↓</div>
+        <b>A · Dictionary page</b>
+        <p>One long reading column with a table of contents, like a dictionary or wiki entry. Every field is visible; nothing hidden behind tabs. Best for reading and for linking to a section.</p>
+      </a>
+      <a class="v" href="b-demo-first.html">
+        <div class="ph">sticky demo │ title, brief<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ tabs</div>
+        <b>B · Demo first</b>
+        <p>Closest to transitions.dev: a big visual stays pinned on the left and can switch to “vs search box” or “vs command palette”. Facts sit in tabs on the right. Best when the visual is the main point.</p>
+      </a>
+      <a class="v" href="c-modal-card.html">
+        <div class="ph">grid of cards<br>└ modal: visual, brief,<br>&nbsp;&nbsp;&nbsp;collapsible sections</div>
+        <b>C · Modal card</b>
+        <p>An entry opens as a modal over the browse grid, with Prev/Next and “Open as page”. The top half answers “what's it called?”; the rest folds away. Becomes a bottom sheet on phones.</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fields</h2>
+    <p class="muted">The checklist from each <code>Add entry</code> issue, plus fields the mockups added (marked <i>new</i>). ● shown up front, ○ shown but tucked away (tab, fold or link), – left out.</p>
+    <div class="scroll">
+      <table>
+        <tr><th>Field</th><th>What it holds</th><th class="c">A</th><th class="c">B</th><th class="c">C</th></tr>
+        <tr><td>name</td><td>The headword</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>aliases</td><td>Other names and search terms</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>one-liner <span class="req">new</span></td><td>One sentence that answers “what is it?”; also the card subtitle in the grid</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>category <span class="req">new</span></td><td>For filter tabs (Overlays, Input &amp; search…)</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>platforms <span class="req">new</span></td><td>Web, iOS, Android, desktop</td><td class="c">●</td><td class="c">○</td><td class="c">–</td></tr>
+        <tr><td>explanation</td><td>What it looks like, how it behaves, when it's used</td><td class="c">●</td><td class="c">●</td><td class="c">○</td></tr>
+        <tr><td>when to use <span class="req">new</span></td><td>One line on when to reach for it</td><td class="c">●</td><td class="c">–</td><td class="c">–</td></tr>
+        <tr><td>annotated visual</td><td>Labeled diagram of the term</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>live demo <span class="req">new</span></td><td>An interactive version of the visual</td><td class="c">–</td><td class="c">○</td><td class="c">–</td></tr>
+        <tr><td>visual caption <span class="req">new</span></td><td>One line under the visual</td><td class="c">●</td><td class="c">●</td><td class="c">–</td></tr>
+        <tr><td>confused terms</td><td>Look-alikes, each with a mini visual and the difference</td><td class="c">●</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><td>brief sentence</td><td>Copyable line for a design brief or prompt</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>keyboard</td><td>Key → what it does</td><td class="c">●</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><td>accessibility notes</td><td>Roles, focus, assistive tech</td><td class="c">●</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><td>timeline <span class="req">new</span></td><td>A few dated milestones</td><td class="c">●</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><td>anecdote (short) <span class="req">new</span></td><td>One or two sentences</td><td class="c">–</td><td class="c">●</td><td class="c">●</td></tr>
+        <tr><td>anecdote (long) <span class="req">new</span></td><td>A paragraph-long story</td><td class="c">●</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><td>references</td><td>Source links, each with the name that source uses</td><td class="c">●</td><td class="c">○</td><td class="c">○</td></tr>
+        <tr><td>related entries <span class="req">new</span></td><td>Links to other entries</td><td class="c">●</td><td class="c">●</td><td class="c">●</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions these raise</h2>
+    <ul>
+      <li>Is the visual a static annotated image, or a live demo too? A live demo costs a lot more per entry.</li>
+      <li>Do we need both a short and a long anecdote, or just one?</li>
+      <li>Is history a timeline, a paragraph, or folded into the anecdote?</li>
+      <li>Page, modal, or both (modal from the grid, page from a shared link)?</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
