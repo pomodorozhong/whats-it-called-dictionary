@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Colour tokens, swapped for dark mode below. Utilities use them as bg-paper, text-muted, border-line… */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-fill: var(--fill);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-tag: var(--tag);
+  --color-tag-ink: var(--tag-ink);
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --canvas: #f4f4f1;
+  --paper: #ffffff;
+  --ink: #1c1c1a;
+  --muted: #6a6a64;
+  --line: #dedeD8;
+  --fill: #efefeb;
+  --accent: #3b5bdb;
+  --accent-soft: #e7ecff;
+  --tag: #fff3bf;
+  --tag-ink: #7a5c00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #141413;
+    --paper: #1d1d1b;
+    --ink: #ececea;
+    --muted: #9b9b94;
+    --line: #33332f;
+    --fill: #272724;
+    --accent: #8ea4ff;
+    --accent-soft: #252c47;
+    --tag: #3d3415;
+    --tag-ink: #f1d27a;
+    color-scheme: dark;
+  }
+}
+
+/* Field-name tags: each block says which entry field it shows. Toggled from the prototype bar. */
+.f::before { display: none; }
+html.show-fields .f::before {
+  content: attr(data-field);
+  display: inline-block; width: max-content; justify-self: start; align-self: start;
+  margin-bottom: 4px; padding: 0 6px; border-radius: 4px;
+  font: 600 10.5px/1.6 ui-monospace, Menlo, monospace;
+  background: var(--tag); color: var(--tag-ink);
+}
+html.show-fields .f.f-abs::before { position: absolute; top: 8px; left: 8px; z-index: 5; }
+html.show-fields :is(dl, ol, ul).f::before { grid-column: 1 / -1; }
+
+kbd {
+  font: 0.85em ui-monospace, Menlo, monospace;
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+  padding: 0 0.35em; background: var(--paper);
+}
+
+/* The entry modal (prototype 3) is a native <dialog>; its ::backdrop is the scrim. */
+dialog.entry-modal::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog.entry-modal[open] { animation: rise 160ms ease-out; }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { dialog.entry-modal[open] { animation: none; } }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
