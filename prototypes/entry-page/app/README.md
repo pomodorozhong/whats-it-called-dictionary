@@ -2,6 +2,8 @@
 
 A working prototype of one dictionary entry page in three layouts, built from the mockups in the folder above. It holds two real entries (Omnibar and Scrim) and four Lorem ipsum placeholders; two placeholders fill every field and two leave the optional ones out.
 
+Live at https://pomodorozhong.github.io/whats-it-called-dictionary/ (the static mockups are at [/mockups/](https://pomodorozhong.github.io/whats-it-called-dictionary/mockups/)). The `Pages` workflow in `.github/workflows/pages.yml` rebuilds it on every push to `main` or `proto/entry-page-mockups` that touches `prototypes/`.
+
 ## Layouts
 
 Switch with the bar at the top, or with the URL:

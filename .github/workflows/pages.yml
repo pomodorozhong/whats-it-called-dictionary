@@ -1,0 +1,57 @@
+# Builds the entry page prototype and publishes it to GitHub Pages.
+# The site root is the working prototype (switch layouts with ?prototype=1, 2 or 3);
+# the static mockups are under /mockups/.
+name: Pages
+
+on:
+  push:
+    branches: [main, proto/entry-page-mockups]
+    paths:
+      - "prototypes/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a queued one but never cancels one mid-deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototypes/entry-page/app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: prototypes/entry-page/app/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Assemble the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/mockups"
+          cp dist/index.html "$RUNNER_TEMP/site/index.html"
+          cp ../*.html "$RUNNER_TEMP/site/mockups/"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
