@@ -4,7 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C · Modal card</title>
-<link rel="stylesheet" href="wire.css">
+<style>
+/* Shared wireframe styles for the entry page mockups. Low fidelity on purpose: greys, one accent, no brand. */
+:root {
+  --bg: #f4f4f2;
+  --paper: #ffffff;
+  --ink: #1d1d1b;
+  --muted: #6b6b66;
+  --line: #d9d9d4;
+  --fill: #ececE8;
+  --accent: #3b5bdb;
+  --tag: #fff3bf;
+  --tag-ink: #7a5c00;
+  --radius: 10px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --paper: #1f1f1d;
+    --ink: #ececea;
+    --muted: #9a9a94;
+    --line: #34342f;
+    --fill: #2a2a27;
+    --accent: #8ea4ff;
+    --tag: #3d3415;
+    --tag-ink: #f1d27a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); line-height: 1.5; font-size: 15px; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+p { margin: 0 0 .6em; }
+code, kbd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35em; background: var(--paper); }
+
+/* Mockup chrome: the bar across the top of every version */
+.mock-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; background: var(--ink); color: var(--bg); font-size: 13px; }
+.mock-bar a { color: var(--bg); opacity: .75; text-decoration: none; }
+.mock-bar a[aria-current] { opacity: 1; text-decoration: underline; }
+.mock-bar label { margin-left: auto; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* Field labels: show which data field each block comes from */
+.f { position: relative; }
+.f::before {
+  content: attr(data-field);
+  display: inline-block; margin-bottom: 4px; justify-self: start; align-self: start; width: max-content;
+  font: 600 10.5px/1.6 ui-monospace, Menlo, monospace; letter-spacing: .02em;
+  background: var(--tag); color: var(--tag-ink); border-radius: 4px; padding: 0 6px;
+}
+body.hide-fields .f::before { display: none; }
+
+/* Placeholder visual */
+.ph {
+  border: 2px dashed var(--line); border-radius: var(--radius); background: var(--fill);
+  display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; padding: 16px;
+}
+
+/* The fake omnibar used in the annotated visual */
+.omni { width: 100%; max-width: 420px; text-align: left; font-size: 13px; }
+.omni .input { background: var(--paper); border: 2px solid var(--accent); border-radius: 8px 8px 0 0; padding: 8px 10px; }
+.omni ul { list-style: none; margin: 0; padding: 4px 0; background: var(--paper); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; }
+.omni li { display: flex; gap: 8px; align-items: center; padding: 5px 10px; }
+.omni li.sel { background: var(--fill); }
+.omni .kind { margin-left: auto; font-size: 11px; color: var(--muted); }
+.omni .group { font-size: 11px; color: var(--muted); padding: 6px 10px 2px; text-transform: uppercase; letter-spacing: .05em; }
+.callout { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 13px; background: var(--paper); }
+.muted { color: var(--muted); }
+.btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 4px 10px; font-size: 13px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+
+/* Keep field tags out of grid and flex layouts they would otherwise shift */
+.ph.f::before { position: absolute; top: 8px; left: 8px; }
+dl.f::before, ol.f::before, .vs.f::before { grid-column: 1 / -1; }
+</style>
 <style>
   /* Behind the modal: the browse grid, so the modal's context is visible */
   .browse { max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
@@ -139,6 +219,19 @@
     </div>
   </div>
 </div>
-<script src="mock.js"></script>
+<script>
+// Shared mockup behaviour: the "show field names" toggle, remembered per browser.
+(function () {
+  var box = document.getElementById("toggle-fields");
+  if (!box) return;
+  var saved = null;
+  try { saved = localStorage.getItem("hideFields"); } catch (e) {}
+  if (saved === "1") { box.checked = false; document.body.classList.add("hide-fields"); }
+  box.addEventListener("change", function () {
+    document.body.classList.toggle("hide-fields", !box.checked);
+    try { localStorage.setItem("hideFields", box.checked ? "0" : "1"); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
