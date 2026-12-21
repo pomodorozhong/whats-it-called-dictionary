@@ -3,6 +3,7 @@
 //
 // visual.kind picks the demo: "omnibar", "scrim", or "placeholder".
 // related items with a slug link to another entry; items without one are plain text.
+// A related item with a diff is a look-alike: the diff says how it differs from this entry.
 // Placeholder entries live in fixtures.js and are added only with ?fixtures=<n>.
 import { makeFixtures } from "./fixtures.js";
 import { fixtures as fixtureCount } from "../lib/flags.js";
@@ -12,22 +13,15 @@ const real = [
     slug: "omnibar",
     name: "Omnibar",
     category: "Input & search",
-    platforms: ["Web", "Desktop", "Mobile"],
     aliases: ["omnibox", "address bar", "Smart Search Field", "universal search", "command bar", "Cmd+K bar", "power bar"],
     oneLiner: "One text box that takes a web address, a search, or a command, and works out which one you meant.",
     explanation: [
       "An omnibar is a single input that accepts several kinds of entry. In browsers it's the combined address and search bar. In apps it's a search field that can also jump to pages and settings and run commands.",
       "As you type, it guesses what you mean and shows a mixed list of suggestions, often grouped by kind. Enter takes the highlighted one.",
     ],
-    whenToUse: "people know what they want but not where it lives: many pages, many settings, many commands.",
     usedIn: "Browser toolbars, app headers, Cmd+K overlays",
     builtOn: "WAI-ARIA combobox pattern",
-    visual: { kind: "omnibar", caption: "Typing “set” offers a page, a search and a command in one list." },
-    confused: [
-      { name: "Search box", diff: "One kind of entry, one kind of result." },
-      { name: "Command palette", diff: "Opened with a keyboard shortcut and focused on actions, not content." },
-      { name: "Address bar (old)", diff: "Web addresses only, with a separate search box beside it." },
-    ],
+    visual: { kind: "omnibar" },
     brief: "Make the top search field an omnibar: it searches content, jumps to settings pages, and runs commands typed after >, with suggestions grouped by kind.",
     keyboard: [
       ["↑ ↓", "Move through suggestions"],
@@ -54,28 +48,28 @@ const real = [
       { calls: "Command Palette, Quick Open", title: "VS Code, user interface", url: "https://code.visualstudio.com/docs/getstarted/userinterface" },
       { calls: "combobox", title: "WAI-ARIA APG, combobox pattern", url: "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" },
     ],
-    related: [{ name: "Command palette" }, { name: "Combobox" }, { name: "Autocomplete" }, { name: "Scrim", slug: "scrim" }],
+    related: [
+      { name: "Search box", diff: "One kind of entry, one kind of result." },
+      { name: "Command palette", diff: "Opened with a keyboard shortcut and focused on actions, not content." },
+      { name: "Address bar (old)", diff: "Web addresses only, with a separate search box beside it." },
+      { name: "Combobox" },
+      { name: "Autocomplete" },
+      { name: "Scrim", slug: "scrim" },
+    ],
   },
   {
     slug: "scrim",
     name: "Scrim",
     category: "Overlays",
-    platforms: ["Web", "iOS", "Android"],
     aliases: ["overlay", "dimmed background", "modal overlay", "backdrop", "shade"],
     oneLiner: "The see-through dark layer behind a popup that dims everything underneath it.",
     explanation: [
       "A scrim is the translucent layer behind a modal dialog, bottom sheet, or navigation drawer. It dims the content underneath to show that it's unavailable for now, and draws the eye to the surface on top.",
       "Tapping or clicking the scrim usually closes the surface, unless closing would lose work, such as a form with unsaved input.",
     ],
-    whenToUse: "a surface needs the user's full attention and the page behind should wait.",
     usedIn: "Modal dialogs, bottom sheets, navigation drawers",
     builtOn: "<dialog> and its ::backdrop on the web",
-    visual: { kind: "scrim", caption: "A dialog over a 40% black scrim. Tap the scrim to close it." },
-    confused: [
-      { name: "Backdrop blur", diff: "Blurs the content behind instead of (or as well as) dimming it, using backdrop-filter." },
-      { name: "::backdrop", diff: "Not a different thing but a place: the CSS pseudo-element where a web scrim is often drawn." },
-      { name: "Overlay", diff: "A looser word for anything drawn on top, which covers both the scrim and the surface." },
-    ],
+    visual: { kind: "scrim" },
     brief: "Show the sheet over a 40% black scrim; tapping the scrim closes the sheet unless the form has unsaved changes.",
     keyboard: [
       ["Esc", "Close the surface (same as tapping the scrim)"],
@@ -92,7 +86,14 @@ const real = [
       { calls: "sheet (dimmed background)", title: "Apple HIG, sheets", url: "https://developer.apple.com/design/human-interface-guidelines/sheets" },
       { calls: "modal dialog (inert content)", title: "WAI-ARIA APG, modal dialog", url: "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" },
     ],
-    related: [{ name: "Bottom sheet" }, { name: "Modal dialog" }, { name: "Backdrop blur" }, { name: "Omnibar", slug: "omnibar" }],
+    related: [
+      { name: "Backdrop blur", diff: "Blurs the content behind instead of (or as well as) dimming it, using backdrop-filter." },
+      { name: "::backdrop", diff: "Not a different thing but a place: the CSS pseudo-element where a web scrim is often drawn." },
+      { name: "Overlay", diff: "A looser word for anything drawn on top, which covers both the scrim and the surface." },
+      { name: "Bottom sheet" },
+      { name: "Modal dialog" },
+      { name: "Omnibar", slug: "omnibar" },
+    ],
   },
 ];
 

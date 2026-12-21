@@ -17,7 +17,7 @@ const modeButton = (mode, label, current) =>
     class="px-2.5 py-1 text-xs aria-pressed:bg-ink aria-pressed:text-paper">${label}</button>`;
 
 // size: "hero" (wide, short), "stage" (fills its column), "inline" (normal block)
-export function visual(entry, { size = "inline", mode = "annotated", showCaption = true } = {}) {
+export function visual(entry, { size = "inline", mode = "annotated" } = {}) {
   const interactive = Boolean(DEMOS[entry.visual?.kind]);
   const height = { hero: "min-h-72", stage: "flex-1 min-h-80", inline: "min-h-80" }[size];
   const toolbar = interactive
@@ -29,7 +29,6 @@ export function visual(entry, { size = "inline", mode = "annotated", showCaption
       `${toolbar}<div data-stage class="grid h-full place-items-center p-6 pt-14">${interactive ? "" : placeholder(entry.name)}</div>`,
       `f-abs relative flex ${height} flex-col bg-fill ${size === "hero" ? "" : "rounded-xl"}`,
       { attrs: `data-visual="${entry.slug}" data-mode="${mode}"` })}
-    ${showCaption && entry.visual?.caption ? field("visual caption", `<p class="text-sm text-muted">${esc(entry.visual.caption)}</p>`, size === "hero" ? "px-5" : "") : ""}
   </div>`;
 }
 

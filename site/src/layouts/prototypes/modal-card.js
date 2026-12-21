@@ -47,7 +47,7 @@ function modal(e) {
         </div>
       </div>
       <div class="overflow-y-auto pb-6">
-        ${visual(e, { size: "hero", showCaption: false })}
+        ${visual(e, { size: "hero" })}
         <div class="grid gap-4 px-5 pt-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="grid gap-1">
@@ -59,8 +59,7 @@ function modal(e) {
           </div>
           ${field("one-liner", `<p class="text-lg">${esc(e.oneLiner)}</p>`)}
           ${s.anecdoteShort(e, "border-l-4 border-accent pl-3 font-serif")}
-          ${fold("What it is", s.explanation(e) + s.whenToUse(e), true)}
-          ${fold("Not to be confused with", s.confused(e))}
+          ${fold("What it is", s.explanation(e), true)}
           ${fold("Keyboard &amp; accessibility", s.keyboard(e) + s.a11y(e))}
           ${fold("History &amp; story", s.timeline(e) + s.anecdoteLong(e))}
           ${fold("References &amp; naming", s.references(e))}
