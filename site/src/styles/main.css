@@ -44,6 +44,18 @@
   }
 }
 
+/* Field-name tags: with ?fields=1, each block says which entry field it shows. */
+.f::before { display: none; }
+html.show-fields .f::before {
+  content: attr(data-field);
+  display: inline-block; width: max-content; justify-self: start; align-self: start;
+  margin-bottom: 4px; padding: 0 6px; border-radius: 4px;
+  font: 600 10.5px/1.6 ui-monospace, Menlo, monospace;
+  background: var(--tag); color: var(--tag-ink);
+}
+html.show-fields .f.f-abs::before { position: absolute; top: 8px; left: 8px; z-index: 5; }
+html.show-fields :is(dl, ol, ul).f::before { grid-column: 1 / -1; }
+
 kbd {
   font: 0.85em ui-monospace, Menlo, monospace;
   border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;

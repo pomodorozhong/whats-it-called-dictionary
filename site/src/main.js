@@ -8,6 +8,7 @@ const app = document.getElementById("app");
 let last = null;
 
 function render(state) {
+  document.documentElement.classList.toggle("show-fields", state.fields);
   app.innerHTML = masterDetail.render(state);
   masterDetail.hydrate(app, state);
   hydrateVisuals(app);

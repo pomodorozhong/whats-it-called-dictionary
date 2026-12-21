@@ -1,4 +1,4 @@
-// URL state: ?entry=<slug>, plus ?fixtures=<n> kept on every link. Links marked data-nav change it without a reload.
+// URL state: ?entry=<slug> and ?fields=1, plus ?fixtures=<n> kept on every link. Links marked data-nav change it without a reload.
 import { bySlug } from "../data/entries.js";
 import { fixtures } from "./flags.js";
 
@@ -9,11 +9,13 @@ export const getState = () => state;
 export const setRenderer = (fn) => { onChange = fn; };
 
 // entry is null when none is picked: phones then show the list, wide screens the first entry.
+// fields tags each block with the entry field it shows.
 function read(search) {
   const params = new URLSearchParams(search);
   let entry = params.get("entry");
   if (entry && !bySlug[entry]) entry = null;
-  return { entry };
+  const fields = ["1", "true"].includes(params.get("fields"));
+  return { entry, fields };
 }
 
 export function href(next) {
@@ -21,6 +23,7 @@ export function href(next) {
   const params = new URLSearchParams();
   if (fixtures) params.set("fixtures", String(fixtures));
   if (s.entry) params.set("entry", s.entry);
+  if (s.fields) params.set("fields", "1");
   const query = params.toString();
   return query ? `?${query}` : location.pathname;
 }
