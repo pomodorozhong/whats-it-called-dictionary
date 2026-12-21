@@ -42,22 +42,21 @@ function lorem(slug, name, category, full) {
     aliases: ["lorem", "ipsum dolor"],
     oneLiner: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     explanation: [LOREM],
-    visual: { kind: "placeholder", caption: "Sed do eiusmod tempor incididunt." },
+    visual: { kind: "placeholder" },
     brief: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
     related: [{ name: "Omnibar", slug: "omnibar" }, { name: "Scrim", slug: "scrim" }],
   };
   if (!full) return base;
   return {
     ...base,
-    platforms: ["Web", "iOS"],
     aliases: ["lorem", "ipsum dolor", "sit amet", "consectetur"],
     explanation: [LOREM, LOREM_2],
-    whenToUse: "lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     usedIn: "Lorem, ipsum, dolor",
     builtOn: "Sit amet pattern",
-    confused: [
+    related: [
       { name: "Ipsum", diff: "Lorem ipsum dolor sit amet." },
       { name: "Dolor", diff: "Consectetur adipiscing elit." },
+      ...base.related,
     ],
     keyboard: [["Esc", "Lorem ipsum"], ["Enter", "Dolor sit amet"]],
     a11y: LOREM_2,

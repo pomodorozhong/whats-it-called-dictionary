@@ -59,7 +59,6 @@ function brief(entry) {
 }
 
 function detail(state, e) {
-  const meta = [e.category, e.platforms?.join(", ")].filter(Boolean).join(" · ");
   return `<main class="${state.entry ? "" : "max-lg:hidden"} min-w-0 px-4 py-4 lg:px-10 lg:py-6">
     <a data-nav href="${href({ entry: null })}" class="mb-3 inline-flex items-center gap-1 text-sm text-accent lg:hidden">
       <span aria-hidden="true">‹</span> All terms</a>
@@ -67,12 +66,11 @@ function detail(state, e) {
       ${visual(e)}
       <header class="mt-6 grid gap-3">
         ${field("name", `<h1 data-entry-heading tabindex="-1" class="font-serif text-4xl font-semibold outline-none sm:text-5xl">${esc(e.name)}</h1>`)}
-        ${field("category · platforms", `<p class="italic text-muted">${esc(meta)}</p>`)}
+        ${field("category", `<p class="italic text-muted">${esc(e.category)}</p>`)}
         ${s.aliases(e)}
         ${field("one-liner", `<p class="text-xl">${esc(e.oneLiner)}</p>`)}
       </header>
-      ${section("what", "What it is", s.explanation(e) + s.whenToUse(e))}
-      ${section("confused", "Easily confused with", s.confused(e))}
+      ${section("what", "What it is", s.explanation(e))}
       ${section("brief", "Say it in a brief", brief(e))}
       ${section("a11y", "Keyboard & accessibility", s.keyboard(e) + s.a11y(e))}
       ${section("history", "History", s.timeline(e))}

@@ -10,7 +10,8 @@ export function buildPrompt(entry) {
   if (entry.brief) lines.push(`Requirement: ${entry.brief}`);
   if (entry.keyboard?.length) lines.push(`Keyboard: ${entry.keyboard.map(([k, d]) => `${k}: ${d.toLowerCase()}`).join("; ")}.`);
   if (entry.a11y) lines.push(`Accessibility: ${entry.a11y}`);
-  if (entry.confused?.length) lines.push(`Don't confuse it with: ${entry.confused.map((c) => c.name).join(", ")}.`);
+  const lookalikes = (entry.related ?? []).filter((r) => r.diff);
+  if (lookalikes.length) lines.push(`Don't confuse it with: ${lookalikes.map((r) => r.name).join(", ")}.`);
   return lines.join("\n");
 }
 

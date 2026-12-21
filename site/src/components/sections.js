@@ -15,23 +15,11 @@ export function aliases(entry, { limit = Infinity } = {}) {
 export const explanation = (entry) =>
   entry.explanation?.length ? field("explanation", entry.explanation.map((p) => `<p>${esc(p)}</p>`).join(""), "grid gap-2") : "";
 
-export const whenToUse = (entry) =>
-  entry.whenToUse ? field("when to use", `<p><b>Use it when</b> ${esc(entry.whenToUse)}</p>`) : "";
-
 export function quickFacts(entry) {
-  const rows = [["Used in", entry.usedIn], ["Platforms", entry.platforms?.join(", ")], ["Built on", entry.builtOn]].filter(([, v]) => v);
+  const rows = [["Used in", entry.usedIn], ["Built on", entry.builtOn]].filter(([, v]) => v);
   if (!rows.length) return "";
   return field("quick facts", rows.map(([k, v]) => `<dt class="text-muted">${k}</dt><dd>${rich(v)}</dd>`).join(""),
     "grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm", { tag: "dl" });
-}
-
-export function confused(entry, { visuals = true } = {}) {
-  if (!entry.confused?.length) return "";
-  return field(visuals ? "confused terms (+ mini visuals)" : "confused terms",
-    entry.confused.map((c) => `<div class="grid content-start gap-2">
-      ${visuals ? `<div class="grid h-24 place-items-center rounded-lg border-2 border-dashed border-line bg-fill text-xs text-muted">${esc(c.name)}</div>` : ""}
-      <p class="text-sm"><b>${esc(c.name)}:</b> ${rich(c.diff)}</p></div>`).join(""),
-    `grid gap-3 ${visuals ? "sm:grid-cols-3" : ""}`);
 }
 
 export function keyboard(entry) {
@@ -66,11 +54,27 @@ export function references(entry) {
     </tbody></table>`);
 }
 
+// Related items with a diff are look-alikes: terms easily confused with this one.
+export const lookalikes = (entry) => (entry.related ?? []).filter((r) => r.diff);
+
+const relatedName = (r) => (r.slug
+  ? `<a data-nav href="${href({ entry: r.slug })}" class="text-accent underline-offset-2 hover:underline">${esc(r.name)}</a>`
+  : esc(r.name));
+
+// Look-alikes first, each with how it differs, then the other related terms as chips.
 export function related(entry) {
   if (!entry.related?.length) return "";
-  return field("related entries", `<div class="flex flex-wrap gap-1.5">${entry.related.map((r) => r.slug
-    ? `<a data-nav href="${href({ entry: r.slug })}" class="rounded-full border border-accent px-2.5 py-0.5 text-sm text-accent hover:bg-accent-soft">${esc(r.name)}</a>`
-    : chip(r.name, "text-muted")).join("")}</div>`);
+  const diffs = lookalikes(entry);
+  const rest = entry.related.filter((r) => !r.diff);
+  const list = diffs.length
+    ? `<ul class="grid gap-2 text-sm">${diffs.map((r) => `<li><b>${relatedName(r)}:</b> ${rich(r.diff)}</li>`).join("")}</ul>`
+    : "";
+  const chips = rest.length
+    ? `<div class="flex flex-wrap gap-1.5">${rest.map((r) => r.slug
+      ? `<a data-nav href="${href({ entry: r.slug })}" class="rounded-full border border-accent px-2.5 py-0.5 text-sm text-accent hover:bg-accent-soft">${esc(r.name)}</a>`
+      : chip(r.name, "text-muted")).join("")}</div>`
+    : "";
+  return field("related entries", list + chips, "grid gap-3");
 }
 
 export const copyPromptButton = (entry, cls = "") =>

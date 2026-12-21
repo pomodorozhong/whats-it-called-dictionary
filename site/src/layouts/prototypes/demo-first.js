@@ -14,8 +14,8 @@ function tabsFor(e) {
     ? `<div class="rounded-xl bg-fill p-4">${field("anecdote (short)", `<b>Did you know?</b><p class="mt-1">${esc(e.anecdoteShort)}</p>`)}
         ${e.anecdoteLong ? `<button type="button" data-goto-tab="history" class="mt-2 text-sm text-accent hover:underline">Read the full story</button>` : ""}</div>`
     : "";
-  const compare = e.confused?.length
-    ? field("confused terms (each switches the demo)", e.confused.map((c, i) => `<button type="button" data-compare="${i}"
+  const compare = s.lookalikes(e).length
+    ? field("related entries with a diff (each switches the demo)", s.lookalikes(e).map((c, i) => `<button type="button" data-compare="${i}"
         class="rounded-lg border border-line bg-paper p-3 text-left text-sm hover:border-accent"><b>${esc(c.name)}</b>: ${esc(c.diff)}</button>`).join(""), "grid gap-2")
     : "";
   return [
@@ -29,7 +29,7 @@ function tabsFor(e) {
 
 function stage(e) {
   const options = [`<button type="button" data-stage-pick="-1" aria-pressed="true" class="px-2.5 py-1 text-xs aria-pressed:bg-ink aria-pressed:text-paper">${esc(e.name)}</button>`,
-    ...(e.confused ?? []).map((c, i) => `<button type="button" data-stage-pick="${i}" aria-pressed="false" class="px-2.5 py-1 text-xs aria-pressed:bg-ink aria-pressed:text-paper">vs ${esc(c.name)}</button>`)];
+    ...s.lookalikes(e).map((c, i) => `<button type="button" data-stage-pick="${i}" aria-pressed="false" class="px-2.5 py-1 text-xs aria-pressed:bg-ink aria-pressed:text-paper">vs ${esc(c.name)}</button>`)];
   return `<div class="flex flex-col gap-3 p-4 lg:sticky lg:top-0 lg:h-dvh">
     ${options.length > 1 ? `<div class="inline-flex flex-wrap self-start overflow-hidden rounded-lg border border-line bg-paper" role="group" aria-label="Compare with">${options.join("")}</div>` : ""}
     <div data-stage-main class="flex flex-1 flex-col">${visual(e, { size: "stage" })}</div>
@@ -101,7 +101,7 @@ export function hydrate(root, state) {
     root.querySelectorAll("[data-stage-pick]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.stagePick) === i)));
     main.hidden = i >= 0;
     cmp.hidden = i < 0;
-    if (i >= 0) cmp.innerHTML = comparePlaceholder(e.confused[i].name, e.confused[i].diff);
+    if (i >= 0) cmp.innerHTML = comparePlaceholder(s.lookalikes(e)[i].name, s.lookalikes(e)[i].diff);
   };
   root.querySelectorAll("[data-stage-pick]").forEach((b) => b.addEventListener("click", () => pick(Number(b.dataset.stagePick))));
   root.querySelectorAll("[data-compare]").forEach((b) => b.addEventListener("click", () => pick(Number(b.dataset.compare))));
