@@ -1,5 +1,6 @@
-// URL state: ?entry=<slug>. Links marked data-nav change it without a reload.
+// URL state: ?entry=<slug>, plus ?fixtures=<n> kept on every link. Links marked data-nav change it without a reload.
 import { bySlug } from "../data/entries.js";
+import { fixtures } from "./flags.js";
 
 let onChange = () => {};
 let state = read(location.search);
@@ -18,6 +19,7 @@ function read(search) {
 export function href(next) {
   const s = { ...state, ...next };
   const params = new URLSearchParams();
+  if (fixtures) params.set("fixtures", String(fixtures));
   if (s.entry) params.set("entry", s.entry);
   const query = params.toString();
   return query ? `?${query}` : location.pathname;
