@@ -68,6 +68,6 @@ export function related(entry) {
 }
 
 export const copyPromptButton = (entry, cls = "") =>
-  field("brief sentence → copy prompt", `<button type="button" data-copy-prompt="${entry.slug}" title="Copies a prompt built from this entry, including: ${esc(entry.brief ?? entry.oneLiner)}"
+  field("agent prompt → copy prompt", `<button type="button" data-copy-prompt="${entry.slug}" title="Copies a prompt built from this entry, including: ${esc(entry.agentPrompt ?? entry.oneLiner)}"
     class="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:opacity-90">
     <span aria-hidden="true">⧉</span><span data-label>Copy prompt</span></button>`, `grid ${cls}`);

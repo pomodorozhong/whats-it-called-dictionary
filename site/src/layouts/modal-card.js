@@ -1,5 +1,5 @@
 // The site's layout: a browse grid of cards; an entry opens as a modal over it (a sheet on phones).
-// The brief sentence lives behind a "Copy prompt" button.
+// The agent prompt lives behind a "Copy prompt" button.
 import { entries, bySlug, categories } from "../data/entries.js";
 import { href, go } from "../lib/router.js";
 import { esc, field } from "../lib/html.js";
