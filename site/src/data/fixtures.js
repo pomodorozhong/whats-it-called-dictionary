@@ -43,7 +43,7 @@ function lorem(slug, name, category, full) {
     oneLiner: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     explanation: [LOREM],
     visual: { kind: "placeholder" },
-    brief: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    agentPrompt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
     related: [{ name: "Omnibar", slug: "omnibar" }, { name: "Scrim", slug: "scrim" }],
   };
   if (!full) return base;

@@ -25,7 +25,7 @@ const real = [
     usedIn: "Browser toolbars, app headers, Cmd+K overlays",
     builtOn: "WAI-ARIA combobox pattern",
     visual: { kind: "omnibar" },
-    brief: "Make the top search field an omnibar: it searches content, jumps to settings pages, and runs commands typed after >, with suggestions grouped by kind.",
+    agentPrompt: "Make the top search field an omnibar: it searches content, jumps to settings pages, and runs commands typed after >, with suggestions grouped by kind.",
     keyboard: [
       ["↑ ↓", "Move through suggestions"],
       ["Enter", "Accept the highlighted suggestion"],
@@ -72,7 +72,7 @@ const real = [
     usedIn: "Modal dialogs, bottom sheets, navigation drawers",
     builtOn: "<dialog> and its ::backdrop on the web",
     visual: { kind: "scrim" },
-    brief: "Show the sheet over a 40% black scrim; tapping the scrim closes the sheet unless the form has unsaved changes.",
+    agentPrompt: "Show the sheet over a 40% black scrim; tapping the scrim closes the sheet unless the form has unsaved changes.",
     keyboard: [
       ["Esc", "Close the surface (same as tapping the scrim)"],
       ["Tab", "Moves focus only within the surface, never behind the scrim"],

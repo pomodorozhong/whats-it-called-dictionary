@@ -103,7 +103,7 @@ export const mockupEntries = [
         unsourced: true,
       },
     ],
-    brief: "Make the close button concentric with the sheet: place it 12 pt from the top and trailing edges, and set its radius to the sheet's radius minus 12 pt.",
+    agentPrompt: "Make the close button concentric with the sheet: place it 12 pt from the top and trailing edges, and set its radius to the sheet's radius minus 12 pt.",
     code: [
       { label: "CSS", text: CSS },
       { label: "SwiftUI", text: SWIFTUI },

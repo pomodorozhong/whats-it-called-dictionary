@@ -7,7 +7,7 @@ export function buildPrompt(entry) {
   const aka = entry.aliases?.length ? ` (also called ${entry.aliases.slice(0, 3).join(", ")})` : "";
   lines.push(`Build a UI element: ${entry.name}${aka}.`);
   lines.push(`What it is: ${entry.oneLiner}`);
-  if (entry.brief) lines.push(`Requirement: ${entry.brief}`);
+  if (entry.agentPrompt) lines.push(`Requirement: ${entry.agentPrompt}`);
   if (entry.keyboard?.length) lines.push(`Keyboard: ${entry.keyboard.map(([k, d]) => `${k}: ${d.toLowerCase()}`).join("; ")}.`);
   if (entry.a11y) lines.push(`Accessibility: ${entry.a11y}`);
   const lookalikes = (entry.related ?? []).filter((r) => r.diff);

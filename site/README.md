@@ -8,7 +8,7 @@ Add `?fixtures=<n>` to also list `n` Lorem ipsum placeholder entries, up to 100 
 
 Add `?mockups=1` (or `?mockups=true`) to also list the mockup entries in `src/data/mockups.js`. They try out new fields before the entry format is settled, and show a "Mockup" badge. The first is Concentricity (`?mockups=1&entry=concentricity`), which tries a `rule` (the formula), `cases` (right and wrong drawings of a pill inside a rounded rectangle), `code` (one tab per platform), and a visual with sliders. The entry modal shows those new fields as folds. Links inside the site keep the flag. Without it, `?entry=concentricity` counts as an unknown entry.
 
-Add `?fields=1` (or `?fields=true`) to tag each block of an entry with the name of the entry field it shows, such as `one-liner` or `brief sentence`. Links inside the site keep it too.
+Add `?fields=1` (or `?fields=true`) to tag each block of an entry with the name of the entry field it shows, such as `one-liner` or `agent prompt`. Links inside the site keep it too.
 
 The flags combine, such as `?fixtures=20&mockups=1&fields=1`.
 
