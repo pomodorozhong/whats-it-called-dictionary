@@ -61,7 +61,6 @@ function lorem(slug, name, category, full) {
     keyboard: [["Esc", "Lorem ipsum"], ["Enter", "Dolor sit amet"]],
     a11y: LOREM_2,
     timeline: [["2001", "Lorem ipsum dolor"], ["2012", "Sit amet consectetur"]],
-    anecdoteShort: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
     anecdoteLong: `${LOREM} ${LOREM_2}`,
     references: [
       { calls: "lorem", title: "Lorem ipsum reference", url: "https://example.com" },

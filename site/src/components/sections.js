@@ -32,9 +32,6 @@ export function timeline(entry) {
     "grid gap-1.5 text-sm", { tag: "ol" });
 }
 
-export const anecdoteShort = (entry, cls = "") =>
-  entry.anecdoteShort ? field("anecdote (short)", `<p>${esc(entry.anecdoteShort)}</p>`, cls) : "";
-
 export const anecdoteLong = (entry, cls = "") =>
   entry.anecdoteLong ? field("anecdote (long)", `<p class="font-serif text-[1.05rem] leading-relaxed">${esc(entry.anecdoteLong)}</p>`, cls) : "";
 
