@@ -65,8 +65,7 @@ function modal(e) {
           ${fold("Code", m.code(e))}
           ${fold("Keyboard &amp; accessibility", s.keyboard(e) + s.a11y(e))}
           ${fold("History &amp; story", s.timeline(e) + s.anecdoteLong(e))}
-          ${fold("References &amp; naming", s.references(e))}
-          ${s.related(e)}
+          ${fold("References &amp; naming", s.references(e) + s.related(e))}
         </div>
       </div>
     </div>
