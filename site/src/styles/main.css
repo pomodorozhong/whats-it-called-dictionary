@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Colour tokens, swapped for dark mode below. Utilities use them as bg-paper, text-muted, border-line… */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-fill: var(--fill);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-tag: var(--tag);
+  --color-tag-ink: var(--tag-ink);
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --canvas: #f4f4f1;
+  --paper: #ffffff;
+  --ink: #1c1c1a;
+  --muted: #6a6a64;
+  --line: #dedeD8;
+  --fill: #efefeb;
+  --accent: #3b5bdb;
+  --accent-soft: #e7ecff;
+  --tag: #fff3bf;
+  --tag-ink: #7a5c00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #141413;
+    --paper: #1d1d1b;
+    --ink: #ececea;
+    --muted: #9b9b94;
+    --line: #33332f;
+    --fill: #272724;
+    --accent: #8ea4ff;
+    --accent-soft: #252c47;
+    --tag: #3d3415;
+    --tag-ink: #f1d27a;
+    color-scheme: dark;
+  }
+}
+
+kbd {
+  font: 0.85em ui-monospace, Menlo, monospace;
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+  padding: 0 0.35em; background: var(--paper);
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
