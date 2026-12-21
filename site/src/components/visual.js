@@ -4,9 +4,10 @@ import { bySlug } from "../data/entries.js";
 import { esc, field } from "../lib/html.js";
 import { renderOmnibar, omnibarThumb } from "./omnibar-demo.js";
 import { renderScrim, scrimThumb } from "./scrim-demo.js";
+import { renderConcentricity, concentricityThumb } from "./concentricity-demo.js";
 
-const DEMOS = { omnibar: renderOmnibar, scrim: renderScrim };
-const THUMBS = { omnibar: omnibarThumb, scrim: scrimThumb };
+const DEMOS = { omnibar: renderOmnibar, scrim: renderScrim, concentricity: renderConcentricity };
+const THUMBS = { omnibar: omnibarThumb, scrim: scrimThumb, concentricity: concentricityThumb };
 
 function placeholder(label) {
   return `<div class="grid h-full w-full max-w-md place-items-center rounded-lg border-2 border-dashed border-line text-sm text-muted">${esc(label)} visual</div>`;

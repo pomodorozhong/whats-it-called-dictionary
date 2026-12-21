@@ -1,12 +1,14 @@
 // Entry data for the site. Every field except slug, name, category and oneLiner is optional,
 // and the layouts skip a section when its field is missing.
 //
-// visual.kind picks the demo: "omnibar", "scrim", or "placeholder".
+// visual.kind picks the demo: "omnibar", "scrim", "concentricity", or "placeholder".
 // related items with a slug link to another entry; items without one are plain text.
 // A related item with a diff is a look-alike: the diff says how it differs from this entry.
 // Placeholder entries live in fixtures.js and are added only with ?fixtures=<n>.
+// Mockup entries, which try out new fields, live in mockups.js and are added only with ?mockups=1.
 import { makeFixtures } from "./fixtures.js";
-import { fixtures as fixtureCount } from "../lib/flags.js";
+import { mockupEntries } from "./mockups.js";
+import { fixtures as fixtureCount, mockups } from "../lib/flags.js";
 
 const real = [
   {
@@ -97,7 +99,7 @@ const real = [
   },
 ];
 
-export const entries = [...real, ...makeFixtures(fixtureCount)];
+export const entries = [...real, ...(mockups ? mockupEntries : []), ...makeFixtures(fixtureCount)];
 
 export const bySlug = Object.fromEntries(entries.map((e) => [e.slug, e]));
 export const categories = [...new Set(entries.map((e) => e.category))];

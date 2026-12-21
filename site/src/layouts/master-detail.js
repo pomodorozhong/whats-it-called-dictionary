@@ -6,6 +6,7 @@ import { href } from "../lib/router.js";
 import { esc, field } from "../lib/html.js";
 import { visual } from "../components/visual.js";
 import * as s from "../components/sections.js";
+import * as m from "../components/mockup-sections.js";
 
 const wide = matchMedia("(min-width: 1024px)");
 
@@ -35,7 +36,7 @@ function termList(state, shown) {
       return `<li data-term="${esc(`${e.name} ${(e.aliases ?? []).join(" ")}`.toLowerCase())}">
         <a data-nav data-term-link data-slug="${esc(e.slug)}" href="${href({ entry: e.slug })}" ${current ? 'data-shown aria-current="page"' : ""}
           class="block rounded-md px-2 py-1.5 lg:py-1 ${current ? "lg:bg-accent-soft lg:font-medium lg:text-accent" : ""} text-ink hover:bg-fill">
-          ${esc(e.name)}<span class="block text-xs text-muted lg:hidden">${esc(e.oneLiner)}</span></a></li>`;
+          ${esc(e.name)}${m.mockupBadge(e, "ml-1 align-middle")}<span class="block text-xs text-muted lg:hidden">${esc(e.oneLiner)}</span></a></li>`;
     }).join("");
     return `<li data-group><p class="px-2 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-widest text-muted">${esc(cat)}</p><ul>${items}</ul></li>`;
   }).join("");
@@ -65,13 +66,17 @@ function detail(state, e) {
     <article class="mx-auto max-w-3xl rounded-2xl border border-line bg-paper p-5 sm:p-8">
       ${visual(e)}
       <header class="mt-6 grid gap-3">
+        ${e.mockup ? field("mockup", `<p class="text-sm text-muted">${m.mockupBadge(e, "mr-1.5")}This entry tries out new fields; its format isn't settled.</p>`) : ""}
         ${field("name", `<h1 data-entry-heading tabindex="-1" class="font-serif text-4xl font-semibold outline-none sm:text-5xl">${esc(e.name)}</h1>`)}
         ${field("category", `<p class="italic text-muted">${esc(e.category)}</p>`)}
         ${s.aliases(e)}
         ${field("one-liner", `<p class="text-xl">${esc(e.oneLiner)}</p>`)}
       </header>
       ${section("what", "What it is", s.explanation(e))}
+      ${section("rule", "The rule", m.rule(e))}
+      ${section("cases", "Right and wrong", m.cases(e))}
       ${section("brief", "Say it in a brief", brief(e))}
+      ${section("code", "Code", m.code(e))}
       ${section("a11y", "Keyboard & accessibility", s.keyboard(e) + s.a11y(e))}
       ${section("history", "History", s.timeline(e))}
       ${section("anecdote", "Anecdote", e.anecdoteLong ? s.anecdoteLong(e) : s.anecdoteShort(e))}

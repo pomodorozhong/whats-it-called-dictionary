@@ -11,3 +11,6 @@ function count(value) {
 }
 
 export const fixtures = count(params.get("fixtures"));
+
+// ?mockups=1 (or true) adds the mockup entries from src/data/mockups.js.
+export const mockups = ["1", "true"].includes(params.get("mockups"));

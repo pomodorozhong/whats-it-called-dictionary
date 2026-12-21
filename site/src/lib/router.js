@@ -1,7 +1,7 @@
-// URL state: ?entry=<slug>, ?fields=1 and ?prototype=1|2, plus ?fixtures=<n> kept on every link.
+// URL state: ?entry=<slug>, ?fields=1 and ?prototype=1|2, plus ?fixtures=<n> and ?mockups=1 kept on every link.
 // Links marked data-nav change it without a reload.
 import { entries, bySlug } from "../data/entries.js";
-import { fixtures } from "./flags.js";
+import { fixtures, mockups } from "./flags.js";
 
 // The layouts from the entry page prototype, shown only with ?prototype=<n>. 0 is the default layout.
 export const PROTOTYPES = {
@@ -36,6 +36,7 @@ export function href(next) {
   const params = new URLSearchParams();
   if (s.prototype) params.set("prototype", String(s.prototype));
   if (fixtures) params.set("fixtures", String(fixtures));
+  if (mockups) params.set("mockups", "1");
   if (s.entry) params.set("entry", s.entry);
   if (s.fields) params.set("fields", "1");
   const query = params.toString();
