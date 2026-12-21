@@ -12,6 +12,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-tag: var(--tag);
   --color-tag-ink: var(--tag-ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
   --font-serif: ui-serif, Georgia, "Times New Roman", serif;
 }
 
@@ -26,6 +29,9 @@
   --accent-soft: #e7ecff;
   --tag: #fff3bf;
   --tag-ink: #7a5c00;
+  --good: #2b8a3e;
+  --bad: #c92a2a;
+  --warn: #a35f00;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -40,6 +46,9 @@
     --accent-soft: #252c47;
     --tag: #3d3415;
     --tag-ink: #f1d27a;
+    --good: #69db7c;
+    --bad: #ff8787;
+    --warn: #ffc078;
     color-scheme: dark;
   }
 }
