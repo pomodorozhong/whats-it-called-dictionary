@@ -8,6 +8,17 @@ Add `?fixtures=<n>` to also list `n` Lorem ipsum placeholder entries, up to 100 
 
 Add `?fields=1` (or `?fields=true`) to tag each block of an entry with the name of the entry field it shows, such as `one-liner` or `brief sentence`. Links inside the site keep it too.
 
+## Prototype layouts
+
+Two layouts from the entry page prototype are still here for comparison, behind `?prototype=<n>`:
+
+- `?prototype=1`: demo first. The visual stays pinned on the left and can switch to a look-alike term; the facts sit in tabs.
+- `?prototype=2`: modal card. A grid of terms; an entry opens as a modal over it, or a sheet on phones.
+
+The prototype's dictionary page layout isn't here, because the default layout covers it. Numbers are counted from 1 again, so they differ from the old prototype's: its 2 is now 1, and its 3 is now 2.
+
+They show the layout on its own, with no bar or switcher: change the layout, the entry or the other flags in the URL. The flags combine, such as `?prototype=2&fixtures=20&fields=1`.
+
 ## Run it
 
 ```sh
@@ -22,6 +33,6 @@ npm run build     # writes one self-contained dist/index.html
 
 - `src/data/entries.js`: the entries and their fields.
 - `src/data/fixtures.js`: the placeholder entries shown with `?fixtures=<n>`.
-- `src/layouts/`: the page layout.
+- `src/layouts/`: the default layout, and the prototype layouts in `prototypes/`.
 - `src/components/`: the visual and its demos (omnibar, scrim), and the shared sections.
 - `src/lib/`: URL state, copy buttons, and HTML helpers.
