@@ -3,8 +3,11 @@
 //
 // visual.kind picks the demo: "omnibar", "scrim", or "placeholder".
 // related items with a slug link to another entry; items without one are plain text.
+// Placeholder entries live in fixtures.js and are added only with ?fixtures=<n>.
+import { makeFixtures } from "./fixtures.js";
+import { fixtures as fixtureCount } from "../lib/flags.js";
 
-export const entries = [
+const real = [
   {
     slug: "omnibar",
     name: "Omnibar",
@@ -92,6 +95,8 @@ export const entries = [
     related: [{ name: "Bottom sheet" }, { name: "Modal dialog" }, { name: "Backdrop blur" }, { name: "Omnibar", slug: "omnibar" }],
   },
 ];
+
+export const entries = [...real, ...makeFixtures(fixtureCount)];
 
 export const bySlug = Object.fromEntries(entries.map((e) => [e.slug, e]));
 export const categories = [...new Set(entries.map((e) => e.category))];

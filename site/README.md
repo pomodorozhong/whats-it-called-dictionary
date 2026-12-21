@@ -4,6 +4,8 @@ The dictionary site, live at https://pomodorozhong.github.io/whats-it-called-dic
 
 It uses a master-detail layout: the list of terms on the left and the picked entry on the right. On phones it shows one at a time, with a link back to the list. Open an entry with `?entry=<slug>`, such as `?entry=scrim`.
 
+Add `?fixtures=<n>` to also list `n` Lorem ipsum placeholder entries, up to 100 (larger numbers are capped at 100), for checking how the layout copes with more terms and with entries that leave optional fields out. Every other one fills all the fields; the rest leave the optional ones out. `?fixtures=4` gives the four hand-picked ones. Links inside the site keep the flag. Without it, a placeholder's slug counts as an unknown entry, like any slug that isn't in the list: wide screens show the first entry and phones show the list of terms.
+
 ## Run it
 
 ```sh
@@ -17,6 +19,7 @@ npm run build     # writes one self-contained dist/index.html
 ## Where things are
 
 - `src/data/entries.js`: the entries and their fields.
+- `src/data/fixtures.js`: the placeholder entries shown with `?fixtures=<n>`.
 - `src/layouts/`: the page layout.
 - `src/components/`: the visual and its demos (omnibar, scrim), and the shared sections.
 - `src/lib/`: URL state, copy buttons, and HTML helpers.
