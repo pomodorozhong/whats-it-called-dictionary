@@ -59,7 +59,6 @@ function modal(e) {
               <button type="button" data-copy-link class="rounded-lg border border-line px-3 py-1.5 text-sm"><span data-label>Copy link</span></button></div>
           </div>
           ${field("one-liner", `<p class="text-lg">${esc(e.oneLiner)}</p>`)}
-          ${s.anecdoteShort(e, "border-l-4 border-accent pl-3 font-serif")}
           ${fold("What it is", s.explanation(e), true)}
           ${fold("The rule", m.rule(e), true)}
           ${fold("Right and wrong", m.cases(e))}
