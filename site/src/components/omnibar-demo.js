@@ -103,8 +103,13 @@ export function renderOmnibar(stage, mode) {
       e.preventDefault();
       accept(active);
     } else if (e.key === "Escape") {
-      e.stopPropagation(); // don't close a surrounding modal on the first Esc
-      if (!list.classList.contains("hidden")) { list.classList.add("hidden"); input.setAttribute("aria-expanded", "false"); }
+      // Esc closes the list, then clears the input. Only once there's nothing left to dismiss does it
+      // reach a surrounding modal: preventDefault, not just stopPropagation, keeps a <dialog> open.
+      const open = !list.classList.contains("hidden");
+      if (!open && !input.value) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (open) { list.classList.add("hidden"); input.setAttribute("aria-expanded", "false"); }
       else { input.value = ""; result.textContent = ""; draw(); }
     }
   });

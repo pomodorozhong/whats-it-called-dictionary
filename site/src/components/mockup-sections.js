@@ -1,5 +1,5 @@
 // Sections for fields that only mockup entries try out (rule, cases, code). Each returns ""
-// when its field is missing, so the layouts can call them for every entry.
+// when its field is missing, so the entry modal can call them for every entry.
 import { esc, field } from "../lib/html.js";
 import { caseDrawing } from "./concentricity-demo.js";
 

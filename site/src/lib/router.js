@@ -1,13 +1,7 @@
-// URL state: ?entry=<slug>, ?fields=1 and ?prototype=1|2, plus ?fixtures=<n> and ?mockups=1 kept on every link.
+// URL state: ?entry=<slug> and ?fields=1, plus ?fixtures=<n> and ?mockups=1 kept on every link.
 // Links marked data-nav change it without a reload.
-import { entries, bySlug } from "../data/entries.js";
+import { bySlug } from "../data/entries.js";
 import { fixtures, mockups } from "./flags.js";
-
-// The layouts from the entry page prototype, shown only with ?prototype=<n>. 0 is the default layout.
-export const PROTOTYPES = {
-  1: "Demo first",
-  2: "Modal card",
-};
 
 let onChange = () => {};
 let state = read(location.search);
@@ -15,26 +9,19 @@ let state = read(location.search);
 export const getState = () => state;
 export const setRenderer = (fn) => { onChange = fn; };
 
-// entry is null when none is picked: in the default layout phones then show the list and wide
-// screens the first entry; prototype 2 shows its grid. fields tags each block with its entry field.
+// entry is null when none is picked, or the slug is unknown: the grid then shows with no entry open.
+// fields tags each block with its entry field.
 function read(search) {
   const params = new URLSearchParams(search);
-  let prototype = Number(params.get("prototype"));
-  if (!PROTOTYPES[prototype]) prototype = 0;
   let entry = params.get("entry");
   if (entry && !bySlug[entry]) entry = null;
-  // Prototype 1 always shows an entry. One filled in here is not a pick, so links leave it out.
-  const filled = !entry && prototype === 1;
-  if (filled) entry = entries[0].slug;
   const fields = ["1", "true"].includes(params.get("fields"));
-  return { prototype, entry, fields, filled };
+  return { entry, fields };
 }
 
 export function href(next) {
   const s = { ...state, ...next };
-  if (state.filled && !("entry" in next)) s.entry = null;
   const params = new URLSearchParams();
-  if (s.prototype) params.set("prototype", String(s.prototype));
   if (fixtures) params.set("fixtures", String(fixtures));
   if (mockups) params.set("mockups", "1");
   if (s.entry) params.set("entry", s.entry);

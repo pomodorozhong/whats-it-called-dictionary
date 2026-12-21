@@ -1,7 +1,7 @@
 // Mockup entries: entries that try out new fields before the entry format is settled.
 // They're listed only with ?mockups=1, and show a "Mockup" badge.
 //
-// New fields tried here, shown only by the default layout:
+// New fields tried here, shown as folds in the entry modal:
 // - rule: { formula, note }, the entry's rule as a formula.
 // - cases: drawings marked right, wrong or careful. scene is what concentricity-demo.js draws:
 //   R is the card's radius; inner is a nested card ({ kind: "card", d, r }) or a pill

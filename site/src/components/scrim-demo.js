@@ -48,7 +48,8 @@ export function renderScrim(stage, mode) {
   scrim.addEventListener("click", () => setOpen(false));
   surface.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
   surface.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { e.stopPropagation(); setOpen(false); }
+    // preventDefault keeps a surrounding <dialog> (the entry modal) from closing too.
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setOpen(false); }
   });
   range.addEventListener("input", () => {
     scrim.style.background = `rgb(0 0 0 / ${range.value / 100})`;

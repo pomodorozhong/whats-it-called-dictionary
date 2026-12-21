@@ -1,7 +1,7 @@
 {
   "name": "whats-it-called-dictionary-site",
   "version": "1.0.0",
-  "description": "The dictionary site: a master-detail list of entries.",
+  "description": "The dictionary site: a grid of entries that open in a modal.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

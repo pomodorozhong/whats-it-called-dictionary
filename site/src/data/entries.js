@@ -1,5 +1,6 @@
 // Entry data for the site. Every field except slug, name, category and oneLiner is optional,
-// and the layouts skip a section when its field is missing.
+// and the layout skips a section when its field is missing. usedIn and builtOn aren't shown anywhere
+// since the layout with quick facts was removed; they're kept for when the entry format is settled.
 //
 // visual.kind picks the demo: "omnibar", "scrim", "concentricity", or "placeholder".
 // related items with a slug link to another entry; items without one are plain text.
