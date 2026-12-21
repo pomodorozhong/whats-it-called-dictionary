@@ -6,6 +6,8 @@ It uses a master-detail layout: the list of terms on the left and the picked ent
 
 Add `?fixtures=<n>` to also list `n` Lorem ipsum placeholder entries, up to 100 (larger numbers are capped at 100), for checking how the layout copes with more terms and with entries that leave optional fields out. Every other one fills all the fields; the rest leave the optional ones out. `?fixtures=4` gives the four hand-picked ones. Links inside the site keep the flag. Without it, a placeholder's slug counts as an unknown entry, like any slug that isn't in the list: wide screens show the first entry and phones show the list of terms.
 
+Add `?fields=1` (or `?fields=true`) to tag each block of an entry with the name of the entry field it shows, such as `one-liner` or `brief sentence`. Links inside the site keep it too.
+
 ## Run it
 
 ```sh
