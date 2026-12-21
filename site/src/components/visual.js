@@ -53,3 +53,8 @@ export function hydrateVisuals(root) {
     show(box.dataset.mode);
   });
 }
+
+// A plain placeholder for a look-alike term (used by prototype 1's comparison switch).
+export function comparePlaceholder(name, diff) {
+  return `<div class="grid w-full max-w-md gap-3 text-center">${placeholder(name).replace("h-full", "h-48")}<p class="text-sm text-muted">${esc(diff)}</p></div>`;
+}
