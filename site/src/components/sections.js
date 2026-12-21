@@ -1,4 +1,4 @@
-// Section blocks shared by the layouts. Each returns "" when its field is missing.
+// Section blocks for the entry modal. Each returns "" when its field is missing.
 import { href } from "../lib/router.js";
 import { esc, field, rich } from "../lib/html.js";
 
@@ -14,13 +14,6 @@ export function aliases(entry, { limit = Infinity } = {}) {
 
 export const explanation = (entry) =>
   entry.explanation?.length ? field("explanation", entry.explanation.map((p) => `<p>${esc(p)}</p>`).join(""), "grid gap-2") : "";
-
-export function quickFacts(entry) {
-  const rows = [["Used in", entry.usedIn], ["Built on", entry.builtOn]].filter(([, v]) => v);
-  if (!rows.length) return "";
-  return field("quick facts", rows.map(([k, v]) => `<dt class="text-muted">${k}</dt><dd>${rich(v)}</dd>`).join(""),
-    "grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm", { tag: "dl" });
-}
 
 export function keyboard(entry) {
   if (!entry.keyboard?.length) return "";
@@ -81,7 +74,3 @@ export const copyPromptButton = (entry, cls = "") =>
   field("brief sentence → copy prompt", `<button type="button" data-copy-prompt="${entry.slug}" title="Copies a prompt built from this entry, including: ${esc(entry.brief ?? entry.oneLiner)}"
     class="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:opacity-90">
     <span aria-hidden="true">⧉</span><span data-label>Copy prompt</span></button>`, `grid ${cls}`);
-
-// A section heading in the small-caps style the dictionary page uses.
-export const heading = (id, text) =>
-  `<h2 id="${id}" class="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">${esc(text)}</h2>`;

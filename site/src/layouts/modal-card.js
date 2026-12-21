@@ -1,10 +1,11 @@
-// Prototype 2: a browse grid of cards; an entry opens as a modal over it (a sheet on phones).
+// The site's layout: a browse grid of cards; an entry opens as a modal over it (a sheet on phones).
 // The brief sentence lives behind a "Copy prompt" button.
-import { entries, bySlug, categories } from "../../data/entries.js";
-import { href, go } from "../../lib/router.js";
-import { esc, field } from "../../lib/html.js";
-import { visual, thumb, hydrateVisuals } from "../../components/visual.js";
-import * as s from "../../components/sections.js";
+import { entries, bySlug, categories } from "../data/entries.js";
+import { href, go } from "../lib/router.js";
+import { esc, field } from "../lib/html.js";
+import { visual, thumb, hydrateVisuals } from "../components/visual.js";
+import * as s from "../components/sections.js";
+import * as m from "../components/mockup-sections.js";
 
 // Grid filters survive opening and closing entries.
 let query = "";
@@ -20,7 +21,7 @@ function cards() {
   if (!shown.length) return `<p class="col-span-full py-10 text-center text-muted">No terms match.</p>`;
   return shown.map((e) => `<a data-nav data-card="${e.slug}" href="${href({ entry: e.slug })}"
       class="grid gap-2 rounded-xl border border-line bg-paper p-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
-      ${thumb(e)}<b>${esc(e.name)}</b><span class="text-sm text-muted">${esc(e.oneLiner)}</span></a>`).join("");
+      ${thumb(e)}<b>${esc(e.name)}${m.mockupBadge(e, "ml-1.5 align-middle")}</b><span class="text-sm text-muted">${esc(e.oneLiner)}</span></a>`).join("");
 }
 
 const fold = (title, body, open = false) => (body.trim()
@@ -42,13 +43,13 @@ function modal(e) {
         <div class="flex flex-wrap gap-1.5">
           <a data-nav href="${href({ entry: prev.slug })}" class="${btn}" aria-label="Previous: ${esc(prev.name)}">←</a>
           <a data-nav href="${href({ entry: next.slug })}" class="${btn}" aria-label="Next: ${esc(next.name)}">→</a>
-          <a data-nav href="${href({ prototype: 0, entry: e.slug })}" class="${btn}">Open as page ↗</a>
           <button type="button" data-close class="${btn}" aria-label="Close">✕</button>
         </div>
       </div>
       <div class="overflow-y-auto pb-6">
         ${visual(e, { size: "hero" })}
         <div class="grid gap-4 px-5 pt-5">
+          ${e.mockup ? field("mockup", `<p class="text-sm text-muted">${m.mockupBadge(e, "mr-1.5")}This entry tries out new fields; its format isn't settled.</p>`) : ""}
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="grid gap-1">
               ${field("name", `<h2 id="entry-title" class="text-3xl font-semibold">${esc(e.name)}</h2>`)}
@@ -60,6 +61,9 @@ function modal(e) {
           ${field("one-liner", `<p class="text-lg">${esc(e.oneLiner)}</p>`)}
           ${s.anecdoteShort(e, "border-l-4 border-accent pl-3 font-serif")}
           ${fold("What it is", s.explanation(e), true)}
+          ${fold("The rule", m.rule(e), true)}
+          ${fold("Right and wrong", m.cases(e))}
+          ${fold("Code", m.code(e))}
           ${fold("Keyboard &amp; accessibility", s.keyboard(e) + s.a11y(e))}
           ${fold("History &amp; story", s.timeline(e) + s.anecdoteLong(e))}
           ${fold("References &amp; naming", s.references(e))}
