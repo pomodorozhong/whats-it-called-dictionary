@@ -1,9 +1,11 @@
-// Line drawings of the draft entries, by slug, for the grid cards and the entry's visual.
+// Line drawings by slug: of the draft entries, for the grid cards and the entry's visual, and of the
+// entries with a demo (omnibar, scrim), for the 3D prototypes.
 // Every drawing is an SVG with a 120 × 76 viewBox, built from rects, lines, circles and paths.
 //
 // The class sets the paint (see .draw in main.css), so a drawing follows the page's colours:
 //   l line   d dashed line   e faint line   h accent line   s paper-coloured line
 //   f soft fill   i ink fill   a accent fill   a2 light accent fill   p paper fill
+//   k see-through ink fill
 import { esc } from "../lib/html.js";
 
 const R = (x, y, w, h, c = "l", r = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
@@ -14,6 +16,8 @@ const times = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
 const cursor = (x, y) => P(`M${x} ${y}l0 13 3.4-3 2.6 5.4 2.6-1.3-2.6-5.2 4.6-.4z`, "i");
 
 const DRAWINGS = {
+  omnibar: R(10, 10, 100, 15, "l", 7.5) + C(19, 17, 2.6) + L(21, 19, 23, 21) + R(28, 15.5, 36, 3.5, "i", 1) + R(10, 30, 100, 38, "f", 4) + R(14, 34, 92, 9, "a") + L(18, 51, 76, 51) + L(18, 60, 60, 60),
+  scrim: R(8, 5, 104, 66, "f", 4) + L(16, 14, 60, 14) + L(16, 22, 100, 22) + L(16, 62, 80, 62) + R(8, 5, 104, 66, "k", 4) + R(34, 21, 52, 34, "p", 4) + L(41, 30, 70, 30) + R(60, 42, 20, 8, "a"),
   "split-button": R(16, 25, 88, 26, "p", 6) + R(16, 25, 62, 26, "a", 6) + R(16, 25, 88, 26, "l", 6) + L(78, 25, 78, 51) + P("M86 36l5 5 5-5"),
   "section-index": times(6, (i) => L(12, 12 + i * 10.5, 40 + (i * 23) % 40, 12 + i * 10.5)) + R(98, 5, 12, 66, "f", 6) + times(8, (i) => C(104, 12 + i * 7.5, 1.3, "i")) + C(104, 34.5, 5, "a"),
   "masonry-layout": [[10, 8, 30], [10, 42, 26], [36, 8, 18], [36, 30, 38], [62, 8, 40], [62, 52, 16], [88, 8, 24], [88, 36, 32]].map(([x, y, h], i) => R(x, y, 22, h, i === 3 ? "a" : i % 2 ? "f" : "l", 3)).join(""),

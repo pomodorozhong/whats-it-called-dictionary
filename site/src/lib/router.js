@@ -1,7 +1,8 @@
-// URL state: ?entry=<slug> and ?fields=1, plus ?fixtures=<n> and ?mockups=1 kept on every link.
+// URL state: ?entry=<slug>, ?fields=1 and, in a 3D prototype, ?view=grid for the opened cover;
+// plus ?fixtures=<n>, ?mockups=1 and ?3d-prototype=<n> kept on every link.
 // Links marked data-nav change it without a reload.
 import { bySlug } from "../data/entries.js";
-import { fixtures, mockups } from "./flags.js";
+import { fixtures, mockups, prototype3d } from "./flags.js";
 
 let onChange = () => {};
 let state = read(location.search);
@@ -16,14 +17,17 @@ function read(search) {
   let entry = params.get("entry");
   if (entry && !bySlug[entry]) entry = null;
   const fields = ["1", "true"].includes(params.get("fields"));
-  return { entry, fields };
+  const view = prototype3d && params.get("view") === "grid" ? "grid" : null;
+  return { entry, fields, view };
 }
 
 export function href(next) {
   const s = { ...state, ...next };
   const params = new URLSearchParams();
+  if (prototype3d) params.set("3d-prototype", prototype3d);
   if (fixtures) params.set("fixtures", String(fixtures));
   if (mockups) params.set("mockups", "1");
+  if (s.view) params.set("view", s.view);
   if (s.entry) params.set("entry", s.entry);
   if (s.fields) params.set("fields", "1");
   const query = params.toString();

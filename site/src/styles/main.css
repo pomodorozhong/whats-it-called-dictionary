@@ -78,6 +78,7 @@ html.show-fields :is(dl, ol, ul).f::before { grid-column: 1 / -1; }
 .draw .a { fill: var(--accent); }
 .draw .a2 { fill: var(--accent); opacity: 0.4; }
 .draw .p { fill: var(--paper); }
+.draw .k { fill: var(--ink); opacity: 0.5; }
 
 kbd {
   font: 0.85em ui-monospace, Menlo, monospace;

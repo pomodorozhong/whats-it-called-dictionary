@@ -12,5 +12,9 @@ function count(value) {
 
 export const fixtures = count(params.get("fixtures"));
 
+// ?3d-prototype=<n> shows a 3D cover from src/prototypes-3d before the grid; null for any other value.
+const PROTOTYPES = ["1"];
+export const prototype3d = PROTOTYPES.includes(params.get("3d-prototype")) ? params.get("3d-prototype") : null;
+
 // ?mockups=1 (or true) adds the mockup entries from src/data/mockups.js.
 export const mockups = ["1", "true"].includes(params.get("mockups"));

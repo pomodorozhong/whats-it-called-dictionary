@@ -30,7 +30,7 @@ const fold = (title, body, open = false) => (body.trim()
       <div class="mt-3 grid gap-3">${body}</div></details>`
   : "");
 
-function modal(e) {
+export function modal(e) {
   const i = entries.indexOf(e);
   const prev = entries[(i - 1 + entries.length) % entries.length];
   const next = entries[(i + 1) % entries.length];
@@ -105,7 +105,11 @@ export function hydrate(root, state) {
     return;
   }
   lastOpened = state.entry;
-  const close = () => go({ entry: null });
+  hydrateModal(dialog, () => go({ entry: null }));
+}
+
+// Opens the modal's <dialog>. close is called when the reader dismisses it.
+export function hydrateModal(dialog, close) {
   dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
   dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); }); // a click on the ::backdrop scrim
   dialog.querySelector("[data-close]").addEventListener("click", close);
