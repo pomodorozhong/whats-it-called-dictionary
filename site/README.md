@@ -13,6 +13,7 @@ Add `?fields=1` (or `?fields=true`) to tag each block of an entry with the name 
 Add `?3d-prototype=<n>` to try a 3D cover that opens into the grid (issues #30, #31, #34 and #43). Drag the model to turn it, click it to open it, or search before it opens. The opened view adds `view=grid` to the URL, so Back returns to the cover, and a link with `entry=<slug>` skips the cover.
 
 - `?3d-prototype=1`: a card wheel. Drag up or down to flip cards; search spins the wheel to the answer.
+- `?3d-prototype=2`: a cloth book stamped in gold. The best match replaces the title on the cover, and the book opens into a two-page home view. On screens under 900px wide, only its right page fits.
 
 The site has few entries so far, so add `&fixtures=16` to see a prototype with more. The prototypes have one colour theme and load their fonts from Google Fonts.
 
@@ -49,5 +50,5 @@ npm run build     # writes one self-contained dist/index.html
 - `src/layouts/modal-card.js`: the layout: the grid and the entry modal.
 - `src/components/drawings.js`: the drafts' line drawings.
 - `src/components/`: the visual and its demos (omnibar, scrim, concentricity), the shared sections, and the sections only mockup entries use.
-- `src/prototypes-3d/`: the 3D covers shown with `?3d-prototype=<n>`. `cover.js` is what they share: turning, opening and search.
+- `src/prototypes-3d/`: the 3D covers shown with `?3d-prototype=<n>`. `cover.js` is what they share: turning, opening and search. `book.js` opens a book into the flat pages with no visible change: its pages hold copies of the real ones, and the camera ends exactly on them.
 - `src/lib/`: URL state, copy buttons, and HTML helpers.
