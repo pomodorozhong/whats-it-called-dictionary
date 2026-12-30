@@ -14,6 +14,7 @@ Add `?3d-prototype=<n>` to try a 3D cover that opens into the grid (issues #30, 
 
 - `?3d-prototype=1`: a card wheel. Drag up or down to flip cards; search spins the wheel to the answer.
 - `?3d-prototype=2`: a cloth book stamped in gold. The best match replaces the title on the cover, and the book opens into a two-page home view. On screens under 900px wide, only its right page fits.
+- `?3d-prototype=3`: a thick dictionary with letters cut into its edge. Point at a letter to part the pages there and see its first word. Press it, or type it while the book has focus, to open the book there. Search parts the pages at the answer's letter in the same way, and the home view is a dictionary's columns, in alphabetical order.
 
 The site has few entries so far, so add `&fixtures=16` to see a prototype with more. The prototypes have one colour theme and load their fonts from Google Fonts.
 
