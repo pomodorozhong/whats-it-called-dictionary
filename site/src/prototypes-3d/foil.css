@@ -1,0 +1,54 @@
+.proto-foil {
+  --canvas: #173b31; --paper: #f7f8f3; --ink: #17342c; --muted: #49615a; --line: #d5dfd4; --fill: #e9eee6;
+  --accent: #946a1e; --accent-soft: #f1e6cc; --cloth: #0f4a3a; --gold: #cfa550;
+  background: radial-gradient(ellipse at 50% 42%, #2f6354, #173b31 75%);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+/* The book */
+.cloth { background: repeating-linear-gradient(0deg, #0000 0 4px, #0002 4px 6px), repeating-linear-gradient(90deg, #0000 0 4px, #fff1 4px 6px), var(--cloth); }
+.cloth:is(.side-left, .side-right) { background-color: #0b382c; }
+.cloth.side-top { background-color: #1a5b49; }
+.endpaper { background: repeating-radial-gradient(circle at 20% 30%, #c99f4b 0 4px, var(--cloth) 4px 26px); }
+.edges { background: repeating-linear-gradient(90deg, #d8d9cd 0 2px, #f3f3ea 2px 6px); }
+.edges:is(.side-top, .side-bottom) { background: repeating-linear-gradient(0deg, #d8d9cd 0 2px, #f3f3ea 2px 6px); }
+.proto-foil .sheet { background: var(--paper); backface-visibility: hidden; }
+.hyphen { font-family: "Instrument Sans", system-ui, sans-serif; font-style: normal; }
+.half-title { position: absolute; inset: 0; display: grid; place-items: center; font: 500 min(5vw, 58px)/1 "Bodoni Moda", serif; background: linear-gradient(90deg, #17342c2e, #0000 90px); }
+.ghost { position: absolute; inset: 14% 9% 9%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7%; }
+.ghost i { background: var(--fill); border-radius: 8px; }
+.art { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.art:not(.stamped) { display: grid; place-items: center; }
+.art:not(.stamped) b { font: 500 25px/1.6 "Bodoni Moda", serif; white-space: nowrap; transform: rotate(90deg); }
+.stamped { width: 310px; height: 430px; border: 17px solid #0000; padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 0 0 1.5px var(--gold); outline: 1px solid var(--gold); outline-offset: -23px; clip-path: inset(17px); }
+.stamped > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.stamped .draw { width: 100%; --ink: var(--gold); --accent: #e3c078; --line: #cfa55044; --paper: var(--cloth); }
+.stamped b { padding: 6px 0; font: 500 54px/0.98 "Bodoni Moda", serif; letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+.stamped b.answer { font-size: 41px; font-style: italic; }
+.gold { color: transparent; background: linear-gradient(110deg, #94692a, #d9b25f 35%, #fff3c4 50%, #d9b25f 65%, #94692a) var(--shine, 0) 0 / 320px 100%; -webkit-background-clip: text; background-clip: text; }
+
+/* Search: a slim bar at the bottom, whose list opens upward */
+.proto-foil .find3 { left: 50%; bottom: 24px; width: min(640px, calc(100% - 32px)); transform: translateX(-50%); display: grid; grid-template-columns: 1fr auto; color: #f4ecd6; background: #0c2f26; box-shadow: 0 10px 34px #0006; }
+.proto-foil .find3 label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.proto-foil .find3 input { padding: 15px 18px; font-size: 18px; border-bottom: 2px solid var(--gold); }
+.proto-foil .find3 input::placeholder { color: #b9c5b8; opacity: 1; }
+.proto-foil .find3 :is(input, button):focus-visible { outline: 2px solid #fff3c4; outline-offset: -2px; }
+.proto-foil .find3 button { width: 144px; background: var(--gold); color: #10291f; font-weight: 600; }
+.proto-foil .find3 ul { position: absolute; inset: auto 0 100%; padding: 8px 0; background: #0c2f26; box-shadow: 0 -12px 30px #0005; }
+.proto-foil .find3 li { padding: 9px 18px; }
+.proto-foil .find3 li b { font: 700 19px/1.25 "Bodoni Moda", serif; }
+.proto-foil .find3 li small { font-size: 14px; color: #c9d3c8; }
+.proto-foil .find3 li:is(:hover, [aria-selected="true"]) { background: #1c5143; }
+.proto-foil .find3 p:not(:empty) { position: absolute; inset: auto 0 100%; padding: 12px 18px; background: #0c2f26; }
+
+/* The home view: rows of cards across two pages, with the fold between them */
+.proto-foil .pages { min-height: 100%; background: linear-gradient(90deg, #0000 calc(var(--half) - 150px), #17342c30 var(--half), #0000 calc(var(--half) + 100px)), var(--paper); }
+.proto-foil.is-single .pages { background: linear-gradient(90deg, #17342c22, #0000 26px), var(--paper); }
+.spread { display: grid; gap: 34px 26px; align-items: start; padding-block: 40px 130px; }
+.spread header { display: grid; gap: 10px; }
+.spread h1 { font: 500 38px/1.1 "Bodoni Moda", serif; }
+.spread .intro { align-self: end; max-width: 46ch; color: var(--muted); }
+.proto-foil .card3 > b { margin-top: 10px; font: 700 20px/1.25 "Bodoni Moda", serif; overflow-wrap: anywhere; }
+.proto-foil .card3 > span { margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.proto-foil .card3:hover > b { color: var(--accent); }
+.proto-foil .card3 > .bg-fill { aspect-ratio: 120 / 76; height: auto; }
+@media (max-width: 600px) { .proto-foil .find3 button { width: 118px; font-size: 14px; } .proto-foil .find3 input { font-size: 16px; } }
