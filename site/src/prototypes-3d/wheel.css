@@ -1,0 +1,42 @@
+.proto-wheel {
+  --canvas: #b6cbb3; --paper: #fbf7e9; --ink: #2b2a26; --muted: #625e50; --line: #ddd5ba; --fill: #f1ebd6;
+  --accent: #b8472e; --accent-soft: #f5ddd2;
+  background: linear-gradient(#b6cbb3 58%, #8ea98d 58%);
+  font-family: "Courier Prime", "Courier New", monospace;
+}
+.wcard { padding: 18px 16px; overflow: visible; border: 1px solid #b7ae90; border-radius: 7px; backface-visibility: hidden; background: linear-gradient(#0000 57px, #c4553b 57px 58.5px, #0000 58.5px), repeating-linear-gradient(#0000 0 21px, #7da0b055 21px 22px) 0 59px no-repeat, var(--paper); }
+.wcard.rear { background: #efe8d2; }
+.wcard > b { display: block; font-size: 23px; line-height: 40px; height: 40px; white-space: nowrap; }
+.wcard > p { font-size: 14.5px; line-height: 22px; width: 158px; margin-top: 2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.wcard > i { position: absolute; right: 14px; top: 76px; width: 98px; }
+.proto-wheel .tab { position: absolute; bottom: 100%; width: 36px; height: 19px; text-align: center; font: 700 15px/21px "Courier Prime", monospace; border-radius: 5px 5px 0 0; color: #fff; background: var(--tab); }
+.proto-wheel .c0 { --tab: #b8472e; } .proto-wheel .c1 { --tab: #2f6f7e; } .proto-wheel .c2 { --tab: #8f620d; } .proto-wheel .c3 { --tab: #56663a; }
+.disc { border-radius: 50%; border: 1px solid #767b75; background: radial-gradient(circle, #555 0 12%, #d5d7d3 13% 60%, #aaafa9 61% 100%); }
+.metal { background: linear-gradient(135deg, #494e4c, #2d3130); } .metal.side-top { background: #626866; }
+
+.proto-wheel .find3 { top: 22px; left: 50%; width: min(700px, calc(100% - 32px)); transform: translateX(-50%); display: grid; grid-template-columns: auto 1fr auto; }
+.proto-wheel .find3 label { padding: 0 16px; background: var(--ink); color: var(--paper); font-weight: 700; line-height: 55px; }
+.proto-wheel .find3 input { height: 55px; border: 2px solid var(--ink); background: var(--paper); padding: 3px 14px 0; font-size: 17px; }
+.proto-wheel .find3 input::placeholder { color: #6c685a; opacity: 1; }
+.proto-wheel .find3 input:focus-visible { outline: 3px solid var(--accent); }
+/* A fixed width, so the bar stays still when the button's words change. */
+.proto-wheel .find3 button { width: 142px; padding: 3px 0 0; background: var(--ink); color: var(--paper); font-weight: 700; }
+.proto-wheel .find3 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.proto-wheel .find3 p:not(:empty) { grid-column: 1 / -1; background: var(--ink); color: var(--paper); padding: 9px 16px 6px; }
+
+.proto-wheel .flat { top: 90px; }
+.proto-wheel .pages { max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px) 64px; }
+.proto-wheel .kinds { justify-content: center; padding-bottom: 34px; opacity: var(--kinds, 1); }
+.proto-wheel .cards3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 40px 22px; }
+.proto-wheel .card3 { position: relative; min-height: 190px; padding: 14px 16px; border: 1px solid #a99f7e; border-radius: 6px; background: var(--paper); box-shadow: 0 3px 0 #0002; }
+.proto-wheel .card3 > b { margin: 0 -16px 8px; padding: 0 16px 8px; border-bottom: 1.5px solid #c4553b; font-size: 18px; line-height: 24px; }
+.proto-wheel .card3 > span:not(.tab) { font-size: 15px; line-height: 1.35; }
+.proto-wheel .card3 > i { width: 104px; margin: auto 0 0 auto; padding-top: 8px; }
+.proto-wheel .card3:hover { border-color: var(--ink); }
+/* A thumbnail from the site is taller than a drawing, so it keeps the drawing's shape here. */
+.proto-wheel i > .bg-fill { height: 64px; padding: 4px; }
+@media (max-width: 600px) {
+  .proto-wheel .find3 label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .proto-wheel .find3 input { grid-column: 1 / 3; }
+  .proto-wheel .cards3 { grid-template-columns: 1fr; }
+}

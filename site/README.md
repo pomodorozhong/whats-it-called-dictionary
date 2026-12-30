@@ -10,6 +10,12 @@ Add `?mockups=1` (or `?mockups=true`) to also list the mockup entries in `src/da
 
 Add `?fields=1` (or `?fields=true`) to tag each block of an entry with the name of the entry field it shows, such as `one-liner` or `agent prompt`. Links inside the site keep it too.
 
+Add `?3d-prototype=<n>` to try a 3D cover that opens into the grid (issues #30, #31, #34 and #43). Drag the model to turn it, click it to open it, or search before it opens. The opened view adds `view=grid` to the URL, so Back returns to the cover, and a link with `entry=<slug>` skips the cover.
+
+- `?3d-prototype=1`: a card wheel. Drag up or down to flip cards; search spins the wheel to the answer.
+
+The site has few entries so far, so add `&fixtures=16` to see a prototype with more. The prototypes have one colour theme and load their fonts from Google Fonts.
+
 The flags combine, such as `?fixtures=20&mockups=1&fields=1`.
 
 ## Replace a draft with real content
@@ -43,4 +49,5 @@ npm run build     # writes one self-contained dist/index.html
 - `src/layouts/modal-card.js`: the layout: the grid and the entry modal.
 - `src/components/drawings.js`: the drafts' line drawings.
 - `src/components/`: the visual and its demos (omnibar, scrim, concentricity), the shared sections, and the sections only mockup entries use.
+- `src/prototypes-3d/`: the 3D covers shown with `?3d-prototype=<n>`. `cover.js` is what they share: turning, opening and search.
 - `src/lib/`: URL state, copy buttons, and HTML helpers.

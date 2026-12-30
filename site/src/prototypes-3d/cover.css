@@ -1,0 +1,19 @@
+/* Shared by the 3D prototypes. Each one sets the site's colour tokens on its own section, so drawings,
+   thumbnails and the entry modal follow. They have one colour theme, with no dark version. */
+.proto { --tag: #fff3bf; --tag-ink: #7a5c00; --good: #2b8a3e; --bad: #c92a2a; --warn: #a35f00; position: fixed; inset: 0; overflow: hidden; color: var(--ink); color-scheme: light; }
+.scene3 { position: absolute; inset: 0; overflow: hidden; perspective: 2000px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.scene3:active { cursor: grabbing; }
+.scene3:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+.g3 { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.face { position: absolute; overflow: hidden; }
+.flat { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; outline: none; }
+.card3 { display: flex; flex-direction: column; min-width: 0; }
+.card3:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.kinds button { padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer; opacity: 0.75; }
+.kinds button[aria-pressed="true"] { opacity: 1; border-color: currentColor; }
+.none { padding: 40px 20px; text-align: center; }
+.find3 { position: absolute; z-index: 5; }
+.find3 input { width: 100%; min-width: 0; }
+.find3 li, .find3 button { cursor: pointer; }
+.find3 li > * { display: block; }
