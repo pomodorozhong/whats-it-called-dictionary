@@ -2,6 +2,7 @@
 // The layout renders visual(entry) as HTML, then calls hydrateVisuals(root) after inserting it.
 import { bySlug } from "../data/entries.js";
 import { esc, field } from "../lib/html.js";
+import { drawing } from "./drawings.js";
 import { renderOmnibar, omnibarThumb } from "./omnibar-demo.js";
 import { renderScrim, scrimThumb } from "./scrim-demo.js";
 import { renderConcentricity, concentricityThumb } from "./concentricity-demo.js";
@@ -9,8 +10,9 @@ import { renderConcentricity, concentricityThumb } from "./concentricity-demo.js
 const DEMOS = { omnibar: renderOmnibar, scrim: renderScrim, concentricity: renderConcentricity };
 const THUMBS = { omnibar: omnibarThumb, scrim: scrimThumb, concentricity: concentricityThumb };
 
-function placeholder(label) {
-  return `<div class="grid h-full w-full max-w-md place-items-center rounded-lg border-2 border-dashed border-line text-sm text-muted">${esc(label)} visual</div>`;
+function placeholder(entry) {
+  if (entry.visual?.kind === "drawing") return drawing(entry, "w-full max-w-sm");
+  return `<div class="grid h-full w-full max-w-md place-items-center rounded-lg border-2 border-dashed border-line text-sm text-muted">${esc(entry.name)} visual</div>`;
 }
 
 const modeButton = (mode, label, current) =>
@@ -26,15 +28,15 @@ export function visual(entry, { size = "inline", mode = "annotated" } = {}) {
         ${modeButton("annotated", "Annotated", mode)}${modeButton("try", "Try it", mode)}</div>`
     : "";
   return `<div class="flex flex-col gap-2">
-    ${field(entry.visual?.kind === "placeholder" ? "annotated visual" : "annotated visual + live demo",
-      `${toolbar}<div data-stage class="grid h-full place-items-center p-6 pt-14">${interactive ? "" : placeholder(entry.name)}</div>`,
+    ${field(!interactive ? "annotated visual" : "annotated visual + live demo",
+      `${toolbar}<div data-stage class="grid h-full place-items-center p-6 pt-14">${interactive ? "" : placeholder(entry)}</div>`,
       `f-abs relative flex ${height} flex-col bg-fill ${size === "hero" ? "" : "rounded-xl"}`,
       { attrs: `data-visual="${entry.slug}" data-mode="${mode}"` })}
   </div>`;
 }
 
 export function thumb(entry) {
-  const make = THUMBS[entry.visual?.kind];
+  const make = entry.visual?.kind === "drawing" ? () => drawing(entry, "h-full") : THUMBS[entry.visual?.kind];
   return `<div class="grid h-28 place-items-center overflow-hidden rounded-lg bg-fill p-3">${make ? make() : `<span class="text-xs text-muted">${esc(entry.name)}</span>`}</div>`;
 }
 

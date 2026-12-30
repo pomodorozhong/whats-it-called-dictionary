@@ -48,7 +48,7 @@ export const mockupEntries = [
   {
     slug: "concentricity",
     name: "Concentricity",
-    category: "Layout",
+    category: "Mechanisms",
     mockup: true,
     aliases: ["concentric corners", "concentric radius", "nested border radius", "nested rounded corners", "inner radius", "ConcentricRectangle"],
     oneLiner: "Rounded shapes nested inside each other share their corners' centres, so the gap between them stays even all the way round.",

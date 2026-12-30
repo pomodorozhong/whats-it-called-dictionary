@@ -2,10 +2,12 @@
 // and the layout skips a section when its field is missing. usedIn and builtOn aren't shown anywhere
 // since the layout with quick facts was removed; they're kept for when the entry format is settled.
 //
-// visual.kind picks the demo: "omnibar", "scrim", "concentricity", or "placeholder".
+// visual.kind picks the demo: "omnibar", "scrim", "concentricity", "drawing" (the still in
+// components/drawings.js for the slug), or "placeholder".
+// category is "Elements" for something you can point at on the screen, or "Mechanisms" for a rule or a behaviour.
 // related items with a slug link to another entry; items without one are plain text.
 // A related item with a diff is a look-alike: the diff says how it differs from this entry.
-// Placeholder entries live in fixtures.js and are added only with ?fixtures=<n>.
+// Placeholder entries live in drafts.js and fixtures.js and are added only with ?fixtures=<n>.
 // Mockup entries, which try out new fields, live in mockups.js and are added only with ?mockups=1.
 import { makeFixtures } from "./fixtures.js";
 import { mockupEntries } from "./mockups.js";
@@ -15,7 +17,7 @@ const real = [
   {
     slug: "omnibar",
     name: "Omnibar",
-    category: "Input & search",
+    category: "Elements",
     aliases: ["omnibox", "address bar", "Smart Search Field", "universal search", "command bar", "Cmd+K bar", "power bar"],
     oneLiner: "One text box that takes a web address, a search, or a command, and works out which one you meant.",
     explanation: [
@@ -62,7 +64,7 @@ const real = [
   {
     slug: "scrim",
     name: "Scrim",
-    category: "Overlays",
+    category: "Elements",
     aliases: ["overlay", "dimmed background", "modal overlay", "backdrop", "shade"],
     oneLiner: "The see-through dark layer behind a popup that dims everything underneath it.",
     explanation: [
@@ -98,7 +100,9 @@ const real = [
   },
 ];
 
-export const entries = [...real, ...(mockups ? mockupEntries : []), ...makeFixtures(fixtureCount)];
+const written = [...real, ...(mockups ? mockupEntries : [])];
+export const entries = [...written, ...makeFixtures(fixtureCount, written.map((e) => e.slug))];
 
 export const bySlug = Object.fromEntries(entries.map((e) => [e.slug, e]));
-export const categories = [...new Set(entries.map((e) => e.category))];
+// The filters after "All". One with no entries is left out, so a filter never leads to an empty list.
+export const categories = ["Elements", "Mechanisms"].filter((c) => entries.some((e) => e.category === c));

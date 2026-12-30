@@ -65,6 +65,20 @@ html.show-fields .f::before {
 html.show-fields .f.f-abs::before { position: absolute; top: 8px; left: 8px; z-index: 5; }
 html.show-fields :is(dl, ol, ul).f::before { grid-column: 1 / -1; }
 
+/* Line drawings (components/drawings.js) take their paints from the page's colours. */
+.draw { overflow: visible; }
+.draw * { stroke-linecap: round; stroke-linejoin: round; }
+.draw :is(.l, .d, .e, .h, .s) { fill: none; stroke: var(--ink); stroke-width: 2; }
+.draw .d { stroke-dasharray: 4 4; }
+.draw .e { opacity: 0.45; }
+.draw .h { stroke: var(--accent); stroke-width: 3; }
+.draw .s { stroke: var(--paper); stroke-width: 3; }
+.draw .f { fill: var(--line); }
+.draw .i { fill: var(--ink); }
+.draw .a { fill: var(--accent); }
+.draw .a2 { fill: var(--accent); opacity: 0.4; }
+.draw .p { fill: var(--paper); }
+
 kbd {
   font: 0.85em ui-monospace, Menlo, monospace;
   border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;

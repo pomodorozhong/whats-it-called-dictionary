@@ -1,23 +1,23 @@
 // Placeholder entries for checking how a layout copes with more terms and with thin entries.
-// ?fixtures=<n> adds n of them, up to MAX_FIXTURES. "full" ones fill every field; the others
-// leave the optional ones out.
+// ?fixtures=<n> adds n of them, up to MAX_FIXTURES: first the drafts of real terms in drafts.js,
+// then Lorem ipsum ones. "full" Lorem ipsum ones fill every field; the others leave the optional ones out.
+import { drafts } from "./drafts.js";
 
 const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 const LOREM_2 = "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
 export const MAX_FIXTURES = 100;
 
-// The first four are hand-picked; the rest are made up from word pairs, alternating full and thin,
-// and spread over the real categories plus a few made-up ones.
+// The first four Lorem ipsum ones are hand-picked; the rest are made up from word pairs, alternating full and thin,
+// and spread over the two categories.
 const NAMED = [
-  ["Lorem ipsum", "Navigation", true],
-  ["Dolor sit", "Feedback", false],
-  ["Amet consectetur", "Overlays", true],
-  ["Adipiscing elit", "Input & search", false],
+  ["Lorem ipsum", "Elements", true],
+  ["Dolor sit", "Mechanisms", false],
+  ["Amet consectetur", "Elements", true],
+  ["Adipiscing elit", "Mechanisms", false],
 ];
 const FIRST = ["Sed", "Tempor", "Magna", "Aliqua", "Veniam", "Nostrud", "Ullamco", "Laboris", "Commodo", "Fugiat"];
 const SECOND = ["incididunt", "labore", "dolore", "minim", "exercitation", "aliquip", "consequat", "irure", "velit", "pariatur"];
-const CATEGORIES = ["Navigation", "Feedback", "Overlays", "Input & search", "Layout", "Data display"];
 
 const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -28,12 +28,15 @@ function fixture(i) {
   }
   const k = i - NAMED.length;
   const name = `${FIRST[k % FIRST.length]} ${SECOND[Math.floor(k / FIRST.length) % SECOND.length]}`;
-  return lorem(slugify(name), name, CATEGORIES[k % CATEGORIES.length], k % 2 === 0);
+  return lorem(slugify(name), name, k % 4 < 2 ? "Elements" : "Mechanisms", k % 2 === 0);
 }
 
-// The first n placeholder entries (0 to MAX_FIXTURES).
-export function makeFixtures(n) {
-  return Array.from({ length: Math.min(Math.max(n, 0), MAX_FIXTURES) }, (_, i) => fixture(i));
+// The first n placeholder entries (0 to MAX_FIXTURES). taken holds the slugs of the entries already
+// listed: a draft with one of them is skipped, so a term never shows twice.
+export function makeFixtures(n, taken = []) {
+  const count = Math.min(Math.max(n, 0), MAX_FIXTURES);
+  const left = drafts.filter((d) => !taken.includes(d.slug)).slice(0, count);
+  return [...left, ...Array.from({ length: count - left.length }, (_, i) => fixture(i))];
 }
 
 function lorem(slug, name, category, full) {
