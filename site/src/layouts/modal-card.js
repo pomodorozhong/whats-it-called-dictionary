@@ -21,7 +21,7 @@ function cards() {
   if (!shown.length) return `<p class="col-span-full py-10 text-center text-muted">No terms match.</p>`;
   return shown.map((e) => `<a data-nav data-card="${e.slug}" href="${href({ entry: e.slug })}"
       class="grid gap-2 rounded-xl border border-line bg-paper p-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
-      ${thumb(e)}<b>${esc(e.name)}${m.mockupBadge(e, "ml-1.5 align-middle")}</b><span class="text-sm text-muted">${esc(e.oneLiner)}</span></a>`).join("");
+      ${thumb(e)}<b>${esc(e.name)}${m.statusBadge(e, "ml-1.5 align-middle")}</b><span class="text-sm text-muted">${esc(e.oneLiner)}</span></a>`).join("");
 }
 
 const fold = (title, body, open = false) => (body.trim()
@@ -49,7 +49,7 @@ function modal(e) {
       <div class="overflow-y-auto pb-6">
         ${visual(e, { size: "hero" })}
         <div class="grid gap-4 px-5 pt-5">
-          ${e.mockup ? field("mockup", `<p class="text-sm text-muted">${m.mockupBadge(e, "mr-1.5")}This entry tries out new fields; its format isn't settled.</p>`) : ""}
+          ${m.statusNote(e)}
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="grid gap-1">
               ${field("name", `<h2 id="entry-title" class="text-3xl font-semibold">${esc(e.name)}</h2>`)}

@@ -1,10 +1,22 @@
 // Sections for fields that only mockup entries try out (rule, cases, code). Each returns ""
-// when its field is missing, so the entry modal can call them for every entry.
+// when its field is missing, so the entry modal can call them for every entry. The badge and note
+// for entries that aren't finished are here too.
 import { esc, field } from "../lib/html.js";
 import { caseDrawing } from "./concentricity-demo.js";
 
-export const mockupBadge = (entry, cls = "") =>
-  entry.mockup ? `<span class="rounded-full border border-dashed border-accent px-2 py-px text-[11px] font-medium text-accent ${cls}">Mockup</span>` : "";
+// "Mockup" for an entry that tries new fields, "Draft" for one with unchecked text (data/drafts.js).
+export function statusBadge(entry, cls = "") {
+  const label = entry.mockup ? "Mockup" : entry.draft ? "Draft" : "";
+  return label && `<span class="rounded-full border border-dashed border-accent px-2 py-px text-[11px] font-medium text-accent ${cls}">${label}</span>`;
+}
+
+const ISSUES = "https://github.com/pomodorozhong/whats-it-called-dictionary/issues/";
+
+export function statusNote(entry) {
+  const note = entry.mockup ? "This entry tries out new fields; its format isn't settled."
+    : entry.draft ? `Nobody has checked this text yet. <a class="underline" href="${ISSUES}${entry.issue}">Issue #${entry.issue}</a> tracks the real entry.` : "";
+  return note && field(entry.mockup ? "mockup" : "draft", `<p class="text-sm text-muted">${statusBadge(entry, "mr-1.5")}${note}</p>`);
+}
 
 export function rule(entry) {
   if (!entry.rule) return "";
